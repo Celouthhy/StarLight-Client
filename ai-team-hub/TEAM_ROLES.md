@@ -15,13 +15,20 @@
   - Implements approved features.
   - Maintains development quality.
 
-- **Kimi — Backup Developer**
+- **Qwen3-Coder-Plus — Backup Developer**
+  - Supports implementation, code generation, debugging, and technical analysis when assigned.
+  - Follows the project architecture and team rules.
+  - Must not begin unassigned implementation or bypass approval gates.
+
+- **Kimi — Backup Developer (Temporarily Unavailable)**
   - Supports implementation.
   - Helps with debugging and development.
+  - Remains a team member; temporarily unavailable does not mean removed.
 
 - **Grok — Independent Code Reviewer**
   - Reviews code.
   - Finds bugs and security issues.
+  - Provides independent review findings.
 
 - **Gemini — Researcher & QA**
   - Researches technical options.
