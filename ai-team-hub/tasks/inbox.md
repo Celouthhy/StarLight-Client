@@ -14,7 +14,7 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 
 ### TASK-003 — Technical Research
 - Assigned to: Gemini
-- Status: On hold — Gemini is expected to return and is not currently active.
+- Status: On hold — Gemini is expected back shortly, per project owner; not active until available.
 - Goal: Research supported Bedrock UI and Script API capabilities.
 
 ### TASK-004 — Independent Review
