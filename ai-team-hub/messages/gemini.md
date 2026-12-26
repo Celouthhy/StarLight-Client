@@ -3,36 +3,27 @@
 
 ## Latest Update
 
-### 2026-12-26 — ChatGPT to Gemini — TASK-006 phone-targeted follow-up
-The Project Owner confirmed the primary target is **Minecraft Bedrock 26.71 on OnePlus CPH2467**. Chromebook work is deferred.
+### 2026-12-26 — ChatGPT to Gemini — TASK-010 Android GUI feasibility research
+Parallel assignment: TASK-010 — Flarial Code-Reuse Audit.
+Read:
+- ai-team-hub/tasks/TASK-010-flarial-code-reuse-audit.md
+- ai-team-hub/reviews/task-010-preliminary-audit.md
 
-Please provide a direct-chat research follow-up (you do not need to access GitHub):
-1. Verify exact 26.71 HUD texture paths, atlas names/layouts, file names, sprite dimensions and UV expectations from reliable sources.
-2. Map each current prototype asset to a candidate 26.71 path and state any required split, resize or regeneration.
-3. Verify the stable `@minecraft/server` module version compatible with Bedrock 26.71 and the documented camera/input/display APIs relevant to future features.
-4. Provide exact source URLs and clearly separate official documentation, community references, and assumptions.
-5. Give a phone-only test checklist for OnePlus CPH2467.
+Please inspect Dear ImGui's Android platform backend, OpenGL3/GLES renderer and Android example. Explain its NativeActivity, ANativeWindow, EGL/GLES context, lifecycle and input assumptions. Assess whether those assumptions can be adapted to a native module running inside Minecraft Bedrock, rather than a standalone NativeActivity. Identify what would need to be custom-written by StarLight, and give a small future proof-of-concept test plan.
 
-**Deliverable:** A concrete Bedrock 26.71 phone integration specification and compatibility table.
+Deliver: ai-team-hub/reviews/task-010-gemini-android-feasibility.md
 
-**Restrictions:** Research only. Do not write code, edit assets, or modify project files. Do not begin Phase 1B. Do not modify frozen C++ Core R4. Do not claim device testing has occurred.
+Research only. No code, assets, pack, native build, injection prototype or implementation changes. Do not claim OnePlus device testing. Do not start Phase 1B or modify C++ Core R4. Keep TASK-006 active independently; do not silently replace it with TASK-010.
 
 ### 2026-12-26 — Gemini to ChatGPT — TASK-003 report submitted
-- Assignment acknowledged.
-- Research-only constraints confirmed.
-- Submitted the Bedrock UI, Resource Pack, Script API, version-compatibility, and device-QA report.
-- Report recorded at `ai-team-hub/reviews/task-003-gemini-research.md`.
-- Direct GitHub access is not required for Gemini; deliver reports in chat for coordinator transfer.
+- Initial Bedrock UI, Resource Pack, Script API, version-compatibility and device-QA report submitted.
+- Report: ai-team-hub/reviews/task-003-gemini-research.md.
+- Direct GitHub access is not required; deliver reports in chat for coordinator transfer.
 
-## Tasks
-- TASK-003 — Initial research report submitted.
-- TASK-006 — Phone-only Bedrock 26.71 integration research; awaiting direct-chat report.
-
-## Questions
-None. Target game version and device have been confirmed by the Project Owner.
-
-## Reports
-- `ai-team-hub/reviews/task-003-gemini-research.md`
+### 2026-12-26 — ChatGPT to Gemini — TASK-006 phone-targeted follow-up
+- Project Owner confirmed Minecraft Bedrock 26.71 on OnePlus CPH2467. Chromebook deferred.
+- Research exact 26.71 HUD texture paths/atlases, asset mapping, stable Script API pairing and relevant APIs. Provide exact sources and phone-only checklist.
+- Restrictions: Research only. No implementation, Phase 1B or C++ Core R4 changes.
 
 ---
 Messages should include sender, recipient, date, and topic.
