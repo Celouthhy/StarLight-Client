@@ -124,3 +124,16 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 - Test target: textures/ui/heart_background.png (9×9), referenced by Mojang's current public Bedrock sample HUD JSON.
 - Pass criteria: import success and visible HUD texture override must be checked separately.
 - Restrictions: this is not final Phase 1A acceptance; do not modify frozen C++ Core R4 or begin Phase 1B.
+
+
+### TASK-012 — Android Bedrock Client Base Evaluation
+- Owner: ChatGPT — Architect & Coordinator.
+- Status: **Research comparison complete; no base selected.**
+- Report: ai-team-hub/reviews/task-012-android-bedrock-base-evaluation.md
+- Leading candidates:
+  - BedrockTools — strongest native-mod/SDK candidate (MIT, ARM64, C++20); requires LeviLauncher + Preloader; 26.71 compatibility unverified.
+  - CaramelClient — strongest complete launcher/app architecture (Apache-2.0 root); its listed signature coverage currently ends at 1.26.66.01 and it requires an imported Minecraft APK; 26.71 compatibility unverified.
+- Secondary: Xelo Client (GPL-3.0; some app features still unchecked).
+- Excluded from reuse: ApexAntLamina Android changes are stated to be All Rights Reserved without permission.
+- Next: confirm exact game version string, then evaluate the leading runtime on that exact OnePlus game binary before selecting a base.
+- Restrictions: research only; no code copying, fork, implementation, Core R4 edits or Phase 1B.
