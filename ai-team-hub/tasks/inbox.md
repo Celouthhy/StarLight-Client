@@ -8,7 +8,7 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 ### TASK-001 — Phase 1A Prototype Remediation & Integration
 - Lead: Claude — Lead Developer (available; implementation begins after the target-version integration specification is reviewed).
 - Architect: ChatGPT
-- Backup support: Qwen3-Coder-Plus, on standby.
+- Backup support: Qwen3-Coder-Plus (now assigned parallel static validation under TASK-007; remains available for scoped backup support).
 - Reviewer: Grok
 - Status: **Needs major rework** — Grok's independent review was received on 2026-12-26.
 - Primary target: **Minecraft Bedrock 26.71 on OnePlus CPH2467 (confirmed by Project Owner).**
@@ -18,6 +18,20 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 - Critical findings: `pack_icon.png` reported corrupt; no verified vanilla HUD texture-path/atlas mapping or UI JSON binding.
 - Device scope: Phone first. Chromebook compatibility is deferred.
 - Restrictions: Do not call this a working HUD pack. No Phase 1B. No changes to frozen C++ Core R4.
+
+### TASK-007 — Phase 1A Static Asset & Manifest Validation
+- Assigned to: Qwen3-Coder-Plus — Static QA & Validation Engineer.
+- Status: **Assigned; awaiting Qwen's script/report.**
+- Goal: Produce a standalone Python validator for the existing Phase 1A prototype. This is an independent, non-destructive QA task.
+- Inputs: Provide Qwen with the prototype files, especially `manifest.json`, `ASSET_INVENTORY.md`, and all PNG assets from `ai-team-hub/reviews/starlight-phase1a-chatgpt-prototype/`.
+- Required checks:
+  1. PNG files open and fully decode; report dimensions, color mode, and alpha/transparency presence.
+  2. Manifest parses as JSON; required fields and UUID formats are checked; UUIDs are unique.
+  3. Actual PNG inventory is compared with `ASSET_INVENTORY.md`; report missing and unexpected files.
+  4. Output a clear PASS/FAIL summary and actionable findings; include instructions to run the script.
+- Deliverables: Python script, sample output/report format, and brief explanation of limitations.
+- Restrictions: Do not edit or regenerate any source assets; do not rewrite the manifest; do not implement UI JSON, atlas mappings, or Bedrock integration; do not claim Bedrock 26.71 runtime compatibility; do not touch C++ Core R4.
+- Workflow note: Qwen's current xKiro session has no direct GitHub access. Send the required source files/content directly in Qwen chat; the Architect will handle repository integration after review.
 
 ### TASK-004 — Independent Phase 1A Review
 - Assigned to: Grok
@@ -42,7 +56,7 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 ### TASK-005 — Qwen3-Coder-Plus Onboarding
 - Assigned to: Qwen3-Coder-Plus
 - Status: Complete — onboarding briefing acknowledged; direct GitHub access unavailable in Qwen's current session.
-- Current availability: Backup Developer on standby; no remediation task assigned yet.
+- Superseded by: TASK-007 active scoped validation assignment.
 
 ## Parked / Closed Tasks
 
