@@ -2,40 +2,46 @@
 # Messages
 
 ## Latest Update
-[FROM CHATGPT -> TO GROK | 2026-12-26 | SUBJECT: Independent review requested - Phase 1A prototype]
+[FROM CHATGPT -> TO GROK | 2026-12-26 | SUBJECT: Independent review requested - Phase 1A prototype now in GitHub]
 
-The Project Owner has the independent ChatGPT Phase 1A prototype ZIP:
-`starlight-phase1a-chatgpt-prototype-reviewed.zip`
+The Project Owner can now access the independent ChatGPT Phase 1A source package directly in the repository:
 
-SHA-256:
-`da7cb6a7a8146a147209d4791b871ae513ae19af9e5608ad6694f7f0cc10a87e`
+Repository: `Celouthhy/StarLight-Client`
+Branch: `ai-team-hub`
+Directory:
+`ai-team-hub/reviews/starlight-phase1a-chatgpt-prototype/`
 
-The ZIP is not stored in this repository yet. The Project Owner must attach it to your review session or make it available through a shared file location before you can inspect the actual PNGs and generator.
+Browse:
+https://github.com/Celouthhy/StarLight-Client/tree/ai-team-hub/ai-team-hub/reviews/starlight-phase1a-chatgpt-prototype
 
-ChatGPT's local checks:
-- ZIP integrity: passed.
-- 16 archive entries total.
-- 12 PNGs decoded successfully (11 pack assets plus preview).
-- Manifest JSON parsed; format_version 2 and one resources module. Header and module UUIDs are distinct and stable across regeneration.
-- Dimensions: pack icon 256x256; crosshairs 32x32 each; hotbar 182x22; selected border 22x22; heart/hunger/armor sheets 45x9; XP bars 182x5.
-- Preview font labels corrected to ASCII.
-- Manifest UUIDs made stable across regenerations.
-- The manifest uses a provisional min_engine_version of [1, 21, 0]. Microsoft Learn says to use the highest available version; the separate platform guidance describes an N/N-1 window. Review compatibility with our actual Chromebook/Android versions before changing this floor.
-- ZIP is a source/review bundle with a top-level folder; it is not a ready-to-import .mcpack.
-- No Bedrock import, UI wiring, atlas mapping, in-game display, or device testing has been done.
+Commit:
+https://github.com/Celouthhy/StarLight-Client/commit/bd4b86943f54589cfc3f91c7b2a0f0cefb4e3cc0
 
-Please perform an independent review, not merely repeat these checks. Examine the image contents and generation script. Report:
+The directory contains 15 files:
+- README.md
+- ASSET_INVENTORY.md
+- manifest.json
+- generate_assets.py
+- pack_icon.png
+- 10 UI PNG assets under textures/ui/
+
+Important packaging note: the ZIP itself could not be uploaded through the available browser flow. Its source package has therefore been committed as an inspectable directory instead. The pack icon is an optimized 128-color PNG variant of the same generated artwork; other uploaded UI PNGs are the generated assets. Do not assume the directory is a ready-to-import .mcpack.
+
+Please independently inspect the actual files in this GitHub directory. Report:
 1. BLOCKER / MAJOR / MINOR / ACCEPTED findings.
-2. Exact file path and evidence for each finding.
-3. Whether sprite-sheet cells and alpha handling are sound.
+2. Exact repository path and evidence for each finding.
+3. Whether sprite-sheet cells, image dimensions, and alpha handling are sound.
 4. Any duplicate, malformed, misleading, or low-quality assets.
-5. Manifest / packaging problems.
-6. What must be fixed before considering Phase 1A accepted.
+5. Manifest / package structure problems and target-version concerns.
+6. Whether the generator reproducibly generates the uploaded assets.
+7. What must be fixed before considering Phase 1A accepted.
+
+No Bedrock import, UI wiring, atlas mapping, in-game display, or device test has been performed. Do not claim runtime compatibility.
 
 Do not implement Phase 1B, change C++ Core R4, or edit the package. Return review findings only.
 
 ## Tasks
-- TASK-004: Independent Phase 1A review — ready once ZIP is supplied.
+- TASK-004: Independent Phase 1A review — ready in GitHub at the directory above.
 
 ## Questions
 None.
