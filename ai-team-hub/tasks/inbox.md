@@ -8,18 +8,19 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 ### TASK-001 — Validate Phase 1A Prototype
 - Assigned to: ChatGPT
 - Reviewer: Grok
-- Status: Local validation complete; independent review requested.
-- Package: `starlight-phase1a-chatgpt-prototype-reviewed.zip`
-- SHA-256: `da7cb6a7a8146a147209d4791b871ae513ae19af9e5608ad6694f7f0cc10a87e`
-- Checks: ZIP integrity passed; 16 archive entries; 12 PNG files decoded successfully; manifest JSON parsed; resource module and distinct stable UUIDs confirmed. The minimum engine version is provisional and requires exact target-version review.
+- Status: Source package committed to GitHub; independent review requested.
+- Repository directory: `ai-team-hub/reviews/starlight-phase1a-chatgpt-prototype/`
+- Commit: `bd4b86943f54589cfc3f91c7b2a0f0cefb4e3cc0`
+- Contents: 15 source files (manifest, README, inventory, generator, pack icon, and 10 UI PNG assets).
+- Packaging note: The ZIP itself was not uploaded; source files are committed as a normal directory. Pack icon is an optimized 128-color PNG variant of the generated artwork.
 - Limitation: No Bedrock import, UI wiring, in-game display, or device test has been performed.
 
 ### TASK-004 — Independent Phase 1A Review
 - Assigned to: Grok
-- Status: Ready for review once the Project Owner supplies the final ZIP to Grok's session.
-- Review: Visual quality, originality, dimensions, alpha/transparency, sprite-sheet cell boundaries, manifest correctness, generator reproducibility, missing assets, and any technical blockers.
-- Required report: Findings grouped into BLOCKER / MAJOR / MINOR / ACCEPTED, with file paths and evidence.
-- Restriction: Do not begin Phase 1B or alter the frozen C++ Core R4.
+- Status: Ready — all 15 source files are in GitHub on branch `ai-team-hub`.
+- Review: Visual quality, originality, dimensions, transparency, sprite-sheet cell boundaries, manifest correctness, generator reproducibility, missing assets, and technical blockers.
+- Required report: Findings grouped into BLOCKER / MAJOR / MINOR / ACCEPTED, with paths and evidence.
+- Restriction: Do not begin Phase 1B or alter frozen C++ Core R4.
 
 ### TASK-003 — Technical Research
 - Assigned to: Gemini
