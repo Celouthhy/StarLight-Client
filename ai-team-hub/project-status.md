@@ -24,9 +24,9 @@ C++ Core Revision 4:
 - Grok: Independent Code Reviewer
 - Qwen3-Coder-Plus: Backup Developer (onboarding acknowledged; awaiting task assignment)
 
-### Expected to Return — Not Currently Active
+### Expected Back Shortly — Not Yet Active
 - Claude: Lead Developer
-- Gemini: Researcher & QA
+- Gemini: Researcher & QA (expected back shortly, per project owner)
 
 ### Removed
 - Kimi: Removed from the team by the Project Owner on 2026-12-26. Historical records retained.
