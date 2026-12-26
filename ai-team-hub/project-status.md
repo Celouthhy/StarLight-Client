@@ -32,7 +32,7 @@ C++ Core Revision 4:
 - Kimi: Removed from the team by the Project Owner on 2026-12-26. Historical records retained.
 
 ## Next Tasks
-1. Supply the independently generated Phase 1A ZIP to Grok for independent review.
+1. Grok independently reviews the source package in GitHub.
 2. Resolve any BLOCKER / MAJOR findings Grok reports.
 3. Review valid Bedrock texture paths and atlas integration separately.
 4. Decide whether Phase 1B can begin.
