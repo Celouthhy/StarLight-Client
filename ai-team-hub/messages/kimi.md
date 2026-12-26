@@ -1,17 +1,13 @@
-# Kimi
-# Messages 
+# Kimi — Former Team Member
+# Archived Team Record
 
-## Latest Update
-No messages yet.
+- Status: Removed from the StarLight Client team by the Project Owner.
+- Effective date: 2026-12-26.
+- Active assignments: None.
+- Historical record: Retained for project traceability; this archive does not grant an active team role.
 
-## Tasks
-No new tasks.
-
-## Questions
-None.
-
-## Reports
-No reports submitted.
+## Previous Record
+No messages, task reports, or implementation reports had been recorded in this file before the roster change.
 
 ---
-Messages should include sender, recipient, date, and topic.
+This file is retained as an archive. Do not assign new work through it.
