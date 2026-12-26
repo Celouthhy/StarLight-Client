@@ -1,6 +1,12 @@
 # Project Status
 # StarLight Client — Project Status
 
+## Primary Target Device
+- **Device:** OnePlus CPH2467
+- **Minecraft Bedrock version:** **26.71** — confirmed by Project Owner.
+- **Development focus:** Android phone first.
+- **Chromebook:** Deferred; not part of the current Phase 1A acceptance target.
+
 ## Current Strategy
 Hybrid Minecraft Bedrock client:
 - Resource Pack
@@ -16,11 +22,11 @@ Critical review findings:
 - `pack_icon.png` reportedly fails PNG IDAT decompression and must be verified/replaced.
 - Current custom filenames under `textures/ui/` are not demonstrated vanilla HUD override paths.
 - No verified atlas/UV mapping or UI JSON binding exists.
-- No Bedrock import, in-game display, or Chromebook/OnePlus device validation has been performed.
+- No Bedrock import, in-game display, or OnePlus device validation has been performed.
 
 Full report: `ai-team-hub/reviews/task-004-grok-phase1a-review.md`.
 
-Gemini submitted TASK-003 research. The report and coordinator spot-check identify supported JSON UI registration, Player camera/input/on-screen-display surfaces, button-input events and DDUI form capabilities. Exact game/API version pairing, prototype texture/atlas mapping and device QA remain open. See `ai-team-hub/reviews/task-003-gemini-research.md`.
+Gemini submitted initial TASK-003 research. A phone-only, exact-version follow-up (TASK-006) is now defined for Bedrock 26.71: verify HUD texture paths/atlases and stable Script API module pairing, then provide a OnePlus integration/test specification. Research only; no code changes.
 
 ## Frozen Core
 C++ Core Revision 4:
@@ -31,9 +37,9 @@ C++ Core Revision 4:
 
 ### Active
 - ChatGPT: Architect & Coordinator
-- Grok: Independent Code Reviewer (TASK-004 review submitted; available for follow-up review)
-- Gemini: Researcher & QA (TASK-003 report submitted; exact-version and device QA pending)
-- Qwen3-Coder-Plus: Backup Developer (on standby; no remediation task assigned yet)
+- Grok: Independent Code Reviewer (TASK-004 review submitted; follow-up review after remediation)
+- Gemini: Researcher & QA (TASK-003 report submitted; TASK-006 phone/version research ready)
+- Qwen3-Coder-Plus: Backup Developer (on standby; implementation task waits for integration specification)
 
 ### Expected Back Shortly — Not Yet Active
 - Claude: Lead Developer
@@ -42,12 +48,12 @@ C++ Core Revision 4:
 - Kimi: Removed from the team by the Project Owner on 2026-12-26. Historical records retained.
 
 ## Next Tasks
-1. Verify the reported corruption in the exact committed `pack_icon.png`; regenerate and validate if confirmed.
-2. Set the exact target Minecraft Bedrock version for Chromebook and OnePlus.
-3. Produce a target-version-specific HUD integration map for every asset (vanilla paths/atlases or supported UI JSON).
-4. Assign Qwen a narrowly scoped repair task only after the mapping and requirements are reviewed.
-5. Have Grok review the repaired package.
-6. Import and test the pack on Chromebook and OnePlus; record version, pack order, screenshots and content-log output.
+1. Gemini provides exact Bedrock 26.71 HUD texture/atlas and Script API compatibility research for the OnePlus.
+2. Verify and replace the reported corrupt `pack_icon.png`.
+3. Produce a concrete 26.71 mapping for each Phase 1A asset.
+4. Assign Qwen narrowly scoped fixes after requirements are reviewed.
+5. Have Grok review the repaired phone-targeted package.
+6. Import and test on OnePlus CPH2467 running Bedrock 26.71; record pack activation, screenshots and content-log output.
 7. Decide whether Phase 1B can begin only after review and project-owner approval.
 
 ## Approval Gates
