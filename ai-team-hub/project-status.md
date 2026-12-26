@@ -116,3 +116,14 @@ The current Phase 1A prototype has not passed independent acceptance. Grok's rev
 - Qwen is active; Project Owner reports 344k/500k tokens. Its current xKiro session still lacks direct repository/browser/network/filesystem access, so provide scoped excerpts inline.
 - Claude is wrapping up. Gemini and Grok are at usage limits. Their submitted reports remain archived; no new work is assumed from them.
 - TASK-010 remains research-only. No source reuse or integration is approved.
+
+
+## Phase 1A smoke-test progress — 2026-12-26
+
+- Built a separate one-texture smoke-test pack: ai-team-hub/releases/StarLight_One_Heart_HUD_Smoke_Test_0.1.1.mcpack.
+- It overrides only textures/ui/heart_background.png (9×9), a path referenced by Mojang's current public bedrock-samples resource_pack/ui/hud_screen.json as the 9×9 heart background image.
+- The public Mojang sample is not a version-pinned 26.71 game extract. The exact 26.71 path remains a candidate until tested on OnePlus CPH2467.
+- Pack icon, texture PNG, manifest JSON, unique UUIDs and ZIP archive integrity passed local structural validation.
+- SHA-256: 83e15f62460400a010118762ed8e511b7fc3bdac8e592734328e54ee2de899b5.
+- Device import and in-game HUD rendering are pending. Import success alone will not count as a HUD override pass.
+- Full record: ai-team-hub/reviews/task-011-one-heart-smoke-test.md.
