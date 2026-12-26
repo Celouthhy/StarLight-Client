@@ -88,3 +88,26 @@ Important provenance caveat: the root AGPL license does not automatically resolv
 ## Current recommendation
 
 Continue the audit. Keep Flarial application code as reference only. Treat upstream Dear ImGui with Android + GLES as the leading GUI-library candidate, but do not start a Minecraft integration or injection proof-of-concept until Gemini maps the platform assumptions, Claude maps the host-side constraints, and the Project Owner approves a separate implementation task.
+
+
+## Team submissions — 2026-12-26
+
+### Claude source/dependency audit received
+
+Claude's conclusion is **no direct reuse of Flarial-authored client code** for the Android target. The ClickGUI and core module/gui abstractions are tied to the Flarial game SDK and Windows/DirectX/Direct2D/WinRT facilities; StarLight Core R4 already has its own module, settings, event and HUD abstractions. The full path-by-path report is recorded in ai-team-hub/reviews/task-010-claude-source-audit.md.
+
+New license/provenance flag: the Doom module README attributes ozkl/doomgeneric and includes GPL version 2 text. This is evidence that the root AGPL-3.0 label is not a complete inventory of every component's notices. Exact third-party provenance and all dependency licenses remain for Qwen to verify. Do not state the Doom license as GPL-2.0-or-later unless that version option is verified.
+
+Claude's review method did not include full code compilation or exhaustive dependency graph analysis; some counts are keyword heuristics. Treat the report as a strong initial map, not an exhaustive legal or technical audit.
+
+### Gemini Android compatibility findings received
+
+Gemini confirms that Dear ImGui has Android and OpenGL ES 2/3 backends, but stresses that this does not establish Bedrock injection compatibility. Most importantly, the graphics API/context actually used by Bedrock 26.71 on the OnePlus CPH2467 is **not yet verified**. EGL context ownership, render-state restoration, lifecycle and touch routing remain unknown. See ai-team-hub/reviews/task-010-gemini-android-feasibility.md.
+
+### Updated coordinator position
+
+- Flarial-authored ClickGUI, Windows hooks and native platform code: **REJECT FOR CODE REUSE** on the Android target. High-level feature behavior may be considered as product requirements only; do not build StarLight from Flarial source files.
+- Flarial-vendored ImGui Windows copy: **REJECT THIS COPY**; no Android/GLES backend in the inspected vendored folder.
+- Current upstream Dear ImGui MIT core + Android + GLES backend: **REUSE CANDIDATE ONLY**, pending Qwen provenance/license cross-check, Gemini's Bedrock render-context research, and Grok review.
+- This task does not authorize code copying, dependency addition, native integration, injection work, Phase 1B or changes to C++ Core R4.
+- Legal conclusions about what would constitute a derivative/combined work require qualified review; repository license labels alone do not resolve every per-file question.
