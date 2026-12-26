@@ -24,10 +24,11 @@
   - Produces compatibility notes and test plans.
   - Research only unless separately assigned.
 
-- **Qwen3-Coder-Plus — Backup Developer**
-  - Supports implementation, code generation, debugging and technical analysis when assigned.
-  - Remains on standby while Claude leads.
-  - Its current xKiro session has no direct repository access; provide necessary files or diffs inline until that changes.
+- **Qwen3-Coder-Plus — Static QA & Validation Engineer / Backup Developer**
+  - Owns TASK-007: non-destructive static validation of Phase 1A PNG assets, manifest structure/UUIDs, and asset inventory consistency.
+  - Produces a standalone Python validator and clear PASS/FAIL report.
+  - Can provide scoped backup development support when requested by Claude or the Architect.
+  - Its current xKiro session has no direct repository access; provide required files or diffs inline until that changes.
 
 ## Former Team Members
 
