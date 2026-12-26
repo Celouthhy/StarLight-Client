@@ -93,3 +93,12 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 - Qwen license/provenance: **Acknowledged; blocked on inline source materials** — Qwen cannot access GitHub in its current session and has not submitted findings.
 - Grok independent review: **Pending availability**; no review has been completed.
 - Current recommendation: no Flarial-authored source reuse; upstream Dear ImGui remains a candidate only.
+
+
+### Team capacity update — 2026-12-26
+- Claude: source audit submitted; usage now above 90% of available allowance. Avoid large follow-up assignments.
+- Gemini: departed / unavailable. Retain the submitted TASK-010 Android report; no new work assigned.
+- Grok: usage limit reached. TASK-010 independent review is paused, not completed.
+- Qwen: acknowledged license/provenance review, but cannot access GitHub/browser/filesystem. It remains blocked until source material is pasted inline.
+- ChatGPT: coordinator will consolidate available evidence; this does not replace an independent reviewer.
+- TASK-010 remains research-only and is **not independently reviewed or approved for integration**.
