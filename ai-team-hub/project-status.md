@@ -10,7 +10,7 @@ Hybrid Minecraft Bedrock client:
 ## Current Milestone
 Phase 1A — Original visual assets.
 
-Status: ChatGPT has created an independent local prototype ZIP. It has not yet been committed to this repository or independently reviewed by Grok. Kimi's earlier asset package remains unverified and is not a dependency.
+Status: Independent ChatGPT prototype ZIP created and locally validated. Grok review requested; review is awaiting the ZIP being supplied to Grok's session. No Bedrock import, UI wiring, runtime, or device validation.
 
 ## Frozen Core
 C++ Core Revision 4:
@@ -32,12 +32,12 @@ C++ Core Revision 4:
 - Kimi: Removed from the team by the Project Owner on 2026-12-26. Historical records retained.
 
 ## Next Tasks
-1. Make the independent Phase 1A prototype available to Grok for review.
-2. Verify the prototype assets and manifest.
-3. Review Bedrock texture paths.
+1. Supply the independently generated Phase 1A ZIP to Grok for independent review.
+2. Resolve any BLOCKER / MAJOR findings Grok reports.
+3. Review valid Bedrock texture paths and atlas integration separately.
 4. Decide whether Phase 1B can begin.
 5. Test an approved pack on Chromebook and OnePlus.
-6. Assign Qwen3-Coder-Plus a suitable task; provide necessary files or diffs inline while its current session lacks direct repository access.
+6. Assign Qwen3-Coder-Plus a suitable task; provide files or diffs inline while its current session lacks direct repository access.
 
 ## Approval Gates
 - Phase 1B is not authorized yet.
