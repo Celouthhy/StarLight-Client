@@ -5,27 +5,30 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 
 ## Active Tasks
 
-### TASK-001 — Review Phase 1A Prototype
+### TASK-001 — Validate Phase 1A Prototype
 - Assigned to: ChatGPT
 - Reviewer: Grok
-- Status: Prototype ZIP created locally; not yet committed or independently reviewed.
-- Goal: Verify PNGs, manifest, dimensions, transparency, and originality.
-- Next step: Make the ZIP available to Grok for independent review.
+- Status: Local validation complete; independent review requested.
+- Package: `starlight-phase1a-chatgpt-prototype-reviewed.zip`
+- SHA-256: `cec1834ce39f0a2cbd7e78656374cb02804b7280b7e92ef4545afa6998b995b5`
+- Checks: ZIP integrity passed; 16 archive entries; 12 PNG files decoded successfully; manifest JSON parsed; resource module and stable UUIDs confirmed.
+- Limitation: No Bedrock import, UI wiring, in-game display, or device test has been performed.
+
+### TASK-004 — Independent Phase 1A Review
+- Assigned to: Grok
+- Status: Ready for review once the Project Owner supplies the ZIP to Grok's session.
+- Review: Visual quality, originality, dimensions, alpha/transparency, sprite-sheet cell boundaries, manifest correctness, generator reproducibility, missing assets, and any technical blockers.
+- Required report: Findings grouped into BLOCKER / MAJOR / MINOR / ACCEPTED, with file paths and evidence.
+- Restriction: Do not begin Phase 1B or alter the frozen C++ Core R4.
 
 ### TASK-003 — Technical Research
 - Assigned to: Gemini
 - Status: On hold — Gemini is expected back shortly, per project owner; not active until available.
 - Goal: Research supported Bedrock UI and Script API capabilities.
 
-### TASK-004 — Independent Review
-- Assigned to: Grok
-- Status: Pending — waiting for the Phase 1A prototype package.
-- Goal: Review Phase 1A assets after the ZIP is available.
-
 ### TASK-005 — Qwen3-Coder-Plus Onboarding
 - Assigned to: Qwen3-Coder-Plus
 - Status: Complete — onboarding briefing acknowledged; direct GitHub access unavailable in Qwen's current session.
-- Goal: Understand team role, project strategy, current status, and approval restrictions.
 - Next step: Provide relevant files, diffs, or specifications inline when assigning Qwen a task.
 
 ## Parked / Closed Tasks
@@ -33,7 +36,6 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 ### TASK-002 — Prepare Phase 1B Plan
 - Original assignee: Kimi
 - Status: Closed without implementation — Kimi was removed from the team by the Project Owner on 2026-12-26.
-- Goal: Propose Bedrock JSON UI implementation.
 - Restriction: Phase 1B remains unapproved. Reassignment requires a separate task assignment and owner approval.
 
 ## Rules
