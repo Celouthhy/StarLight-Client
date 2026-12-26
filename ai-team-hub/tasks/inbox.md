@@ -114,3 +114,13 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 - Qwen remains active with approximately 344k/500k tokens reported by the Project Owner. Its current xKiro session lacks direct GitHub/browser/network/filesystem access; provide excerpts inline.
 - Claude is wrapping up; Gemini and Grok are at usage limits. Do not rely on further submissions from them until available again.
 - No copying, implementation, or integration is authorized by this research task.
+
+
+### TASK-011 — Phase 1A One-Texture HUD Smoke Test
+- Owner: ChatGPT (Architect & Coordinator); Project Owner performs on-device import and display check.
+- Status: **Pack built and structurally validated; OnePlus device test pending.**
+- Pack: ai-team-hub/releases/StarLight_One_Heart_HUD_Smoke_Test_0.1.1.mcpack
+- Report: ai-team-hub/reviews/task-011-one-heart-smoke-test.md
+- Test target: textures/ui/heart_background.png (9×9), referenced by Mojang's current public Bedrock sample HUD JSON.
+- Pass criteria: import success and visible HUD texture override must be checked separately.
+- Restrictions: this is not final Phase 1A acceptance; do not modify frozen C++ Core R4 or begin Phase 1B.
