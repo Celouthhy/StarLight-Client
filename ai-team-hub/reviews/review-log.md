@@ -21,3 +21,12 @@
 
 ## Decisions
 No reviews completed yet.
+
+
+### TASK-010 — Flarial Code-Reuse Audit (preliminary)
+- Date: 2026-12-26
+- Claude: source/dependency audit submitted; no Flarial-authored code recommended for direct Android reuse. Scoped report, not exhaustive.
+- Gemini: initial Android/GLES findings submitted; Bedrock render API/context on OnePlus remains unverified.
+- Qwen: acknowledged; license/provenance verification blocked pending inline source material.
+- Grok: independent review pending availability.
+- Decision: no component approved for integration.
