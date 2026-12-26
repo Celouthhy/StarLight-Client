@@ -93,3 +93,13 @@ The current Phase 1A prototype has not passed independent acceptance. Grok's rev
 - Qwen acknowledged the license/provenance audit but is blocked because its current session cannot access GitHub. Inline source materials are required; no verification report has been received.
 - Grok review remains pending availability.
 - Current coordinator recommendation: reject Flarial-authored code for direct reuse; keep current upstream Dear ImGui as a candidate only. No dependency or code integration is approved.
+
+
+## Team capacity update — 2026-12-26
+
+- Claude's TASK-010 report is submitted; remaining usage is above 90% of the stated allowance. Reserve further work for short, high-priority tasks.
+- Gemini has departed / is unavailable. Its initial Android report remains recorded, but no follow-up is assigned.
+- Grok has reached its usage limit. TASK-010 independent review is paused, not complete.
+- Qwen has acknowledged the task but has no GitHub, browser, network or filesystem access in its current session; inline source handoff is required before it can verify licenses.
+- ChatGPT will consolidate current evidence. This is not a substitute for an independent review.
+- TASK-010 remains open and research-only. No code/component integration is approved.
