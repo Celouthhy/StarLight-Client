@@ -22,10 +22,13 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 - Required report: Findings grouped into BLOCKER / MAJOR / MINOR / ACCEPTED, with paths and evidence.
 - Restriction: Do not begin Phase 1B or alter frozen C++ Core R4.
 
-### TASK-003 — Technical Research
+### TASK-003 — Bedrock UI & Script API Research
 - Assigned to: Gemini
-- Status: On hold — Gemini is expected back shortly, per project owner; not active until available.
-- Goal: Research supported Bedrock UI and Script API capabilities.
+- Status: Report submitted on 2026-12-26; coordinator spot-check completed; exact-version mapping and device QA remain open.
+- Report: `ai-team-hub/reviews/task-003-gemini-research.md`
+- Scope completed in report: JSON UI entry points, resource-pack texture feasibility, Player camera/input/display APIs, DDUI, compatibility caveats, and Chromebook/OnePlus QA plan.
+- Remaining work: Verify actual Phase 1A texture paths/atlases against the exact target game version and run the proposed device tests.
+- Restrictions: Research only; no implementation, no Phase 1B, and no C++ Core R4 changes.
 
 ### TASK-005 — Qwen3-Coder-Plus Onboarding
 - Assigned to: Qwen3-Coder-Plus
