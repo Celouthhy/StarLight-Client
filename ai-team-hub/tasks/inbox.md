@@ -6,22 +6,25 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 ## Active Tasks
 
 ### TASK-010 — Flarial Code-Reuse Audit
-- Lead: Claude — source/dependency map.
-- Parallel Android research: Gemini — Dear ImGui Android/GLES feasibility.
-- Parallel license/provenance cross-check: Qwen3-Coder-Plus.
-- Independent reviewer: Grok — pending availability.
+- Source audit: Claude — submitted; wrapping up, no large new assignment.
+- Android/GLES research: Gemini — initial findings submitted; unavailable at usage limit. ChatGPT takes over remaining Bedrock 26.71 research.
+- License/provenance: Qwen3-Coder-Plus — preliminary report submitted; active for scoped second-pass review of inline source excerpts.
+- Independent reviewer: Grok — unavailable at usage limit; independent TASK-010 review remains pending.
 - Architect: ChatGPT.
 - Status: **Active — research/review only.**
 - Goal: identify exact Flarial components that may be reusable, distinguish Flarial-authored AGPL code from separately licensed third-party dependencies, and assess Dear ImGui Android/GLES as a GUI foundation.
 - Target: native Android injectable StarLight client for Bedrock 26.71 on OnePlus CPH2467; resource pack remains an independent visual layer.
 - Task specification: ai-team-hub/tasks/TASK-010-flarial-code-reuse-audit.md
 - Preliminary audit: ai-team-hub/reviews/task-010-preliminary-audit.md
+- Claude source audit: ai-team-hub/reviews/task-010-claude-source-audit.md
+- Gemini Android feasibility: ai-team-hub/reviews/task-010-gemini-android-feasibility.md
+- Qwen preliminary license/provenance report + ChatGPT source verification: ai-team-hub/reviews/task-010-qwen-license-provenance.md
 - Main preliminary finding: upstream Dear ImGui (MIT) Android + GLES backends are a stronger candidate than copying Flarial's Windows ClickGUI. The standalone sample does not prove Minecraft injection compatibility.
 - Restrictions: No copying, porting, implementation, asset changes, pack changes or native integration. No AGPL Flarial code reuse without a separate Project Owner licensing decision. Do not touch frozen C++ Core R4. No Phase 1B.
 - Deliverables: path-by-path component/dependency map, Android integration feasibility note, license/provenance matrix, independent review, and final recommendation.
 
 ### TASK-001 — Phase 1A Prototype Remediation & Integration
-- Lead: Claude — Lead Developer (available; implementation begins after the target-version integration specification is reviewed).
+- Lead: Claude — Lead Developer (wrapping up; avoid assigning new large tasks. Implementation remains gated on the target-version integration specification).
 - Architect: ChatGPT
 - Backup support: Qwen3-Coder-Plus (now assigned parallel static validation under TASK-007; remains available for scoped backup support).
 - Reviewer: Grok
@@ -61,8 +64,9 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 - Restrictions: Research only; no implementation, no Phase 1B, and no C++ Core R4 changes.
 
 ### TASK-006 — Bedrock 26.71 Phone Integration Research
-- Assigned to: Gemini — Researcher & QA
-- Status: Ready for direct-chat follow-up; Gemini does not need GitHub access.
+- Original assignee: Gemini — Researcher & QA (usage limit reached; no further work expected).
+- Current owner: ChatGPT — take over remaining renderer/context verification and phone-integration specification.
+- Status: Initial supporting findings exist; exact Bedrock 26.71 renderer/context remains unverified.
 - Target: Minecraft Bedrock 26.71 on OnePlus CPH2467.
 - Scope: Verify target-version HUD texture paths/atlases, map prototype assets, verify stable Script API module pairing and relevant APIs, cite sources, and provide a phone-only test checklist.
 - Deliverable: A precise 26.71 integration specification and compatibility table.
@@ -102,3 +106,11 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 - Qwen: acknowledged license/provenance review, but cannot access GitHub/browser/filesystem. It remains blocked until source material is pasted inline.
 - ChatGPT: coordinator will consolidate available evidence; this does not replace an independent reviewer.
 - TASK-010 remains research-only and is **not independently reviewed or approved for integration**.
+
+
+### TASK-010 — Latest submission and capacity correction (2026-12-26)
+- Qwen preliminary report received and recorded: ai-team-hub/reviews/task-010-qwen-license-provenance.md.
+- ChatGPT cross-checked the cited repository commit and selected upstream dependency license files. The addendum distinguishes directly verified items from remaining provenance and legal-scope gaps.
+- Qwen remains active with approximately 344k/500k tokens reported by the Project Owner. Its current xKiro session lacks direct GitHub/browser/network/filesystem access; provide excerpts inline.
+- Claude is wrapping up; Gemini and Grok are at usage limits. Do not rely on further submissions from them until available again.
+- No copying, implementation, or integration is authorized by this research task.
