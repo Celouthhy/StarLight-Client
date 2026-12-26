@@ -10,7 +10,7 @@ Hybrid Minecraft Bedrock client:
 ## Current Milestone
 Phase 1A — Original visual assets.
 
-Status: Provisionally accepted, pending inspection of Kimi's ZIP and source files.
+Status: ChatGPT has created an independent local prototype ZIP. It has not yet been committed to this repository or independently reviewed by Grok. Kimi's earlier asset package remains unverified and is not a dependency.
 
 ## Frozen Core
 C++ Core Revision 4:
@@ -18,20 +18,26 @@ C++ Core Revision 4:
 - No modifications without project owner approval.
 
 ## Team
+
+### Active
 - ChatGPT: Architect & Coordinator
-- Claude: Lead Developer (temporarily away)
+- Grok: Independent Code Reviewer
 - Qwen3-Coder-Plus: Backup Developer (onboarding acknowledged; awaiting task assignment)
-- Kimi: Backup Developer (temporarily unavailable; not removed)
-- Grok: Independent Code Reviewer (connected)
-- Gemini: Researcher & QA (temporarily away)
+
+### Expected to Return — Not Currently Active
+- Claude: Lead Developer
+- Gemini: Researcher & QA
+
+### Removed
+- Kimi: Removed from the team by the Project Owner on 2026-12-26. Historical records retained.
 
 ## Next Tasks
-1. Obtain and inspect Kimi's Phase 1A ZIP.
-2. Verify assets and manifest.
+1. Make the independent Phase 1A prototype available to Grok for review.
+2. Verify the prototype assets and manifest.
 3. Review Bedrock texture paths.
 4. Decide whether Phase 1B can begin.
-5. Test approved pack on Chromebook and OnePlus.
-6. Assign Qwen3-Coder-Plus a suitable task; provide necessary files or diffs inline because its current session has no direct repository access.
+5. Test an approved pack on Chromebook and OnePlus.
+6. Assign Qwen3-Coder-Plus a suitable task; provide necessary files or diffs inline while its current session lacks direct repository access.
 
 ## Approval Gates
 - Phase 1B is not authorized yet.
@@ -39,4 +45,4 @@ C++ Core Revision 4:
 - C++ Core R4 remains frozen unless the project owner approves a change.
 
 ## Important
-The Phase 1A acceptance is provisional, not a completed independent verification.
+No Phase 1A package has completed independent review. Local prototype creation is not the same as Bedrock integration or device validation.
