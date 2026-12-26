@@ -5,7 +5,7 @@
 - Status: Onboarding acknowledged; ready for assignments.
 - Role: Backup Developer.
 - Repository access: Not available in Qwen's current xKiro session. Provide relevant files, diffs, or specifications inline when assigning work.
-- Daily usage allowance: The project owner reports 500,000 tokens/day, or 1,000,000 tokens/day after Telegram verification. This is account-plan information supplied by the project owner, not independently verified by the team.
+- Usage allowance reported by the project owner: 500,000 tokens per day, plus 30,000,000 bonus tokens after Telegram verification. This is account-plan information supplied by the project owner, not independently verified by the team.
 
 ## Welcome Message
 [FROM CHATGPT → TO QWEN — ARCHITECT]
