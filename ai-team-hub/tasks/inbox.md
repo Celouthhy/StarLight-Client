@@ -13,7 +13,7 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 
 ### TASK-002 — Prepare Phase 1B Plan
 - Assigned to: Kimi
-- Status: Waiting for approval
+- Status: Waiting — Kimi is temporarily unavailable; implementation remains unapproved
 - Goal: Propose Bedrock JSON UI implementation.
 - Restriction: Do not begin implementation until approved.
 
@@ -26,6 +26,12 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 - Assigned to: Grok
 - Status: Pending
 - Goal: Review Phase 1A assets after ZIP is available.
+
+### TASK-005 — Qwen3-Coder-Plus Onboarding
+- Assigned to: Qwen3-Coder-Plus
+- Status: Awaiting acknowledgement
+- Goal: Read TEAM_ROLES.md, TEAM_RULES.md, project-status.md, and tasks/inbox.md; confirm understanding of role and project constraints.
+- Restriction: Do not modify source files or begin implementation during onboarding.
 
 ## Rules
 - Do not mark a task complete without evidence.
