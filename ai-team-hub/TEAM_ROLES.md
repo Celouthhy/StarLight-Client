@@ -16,6 +16,11 @@
   - Finds bugs and security issues.
   - Provides independent review findings.
 
+- **Gemini — Researcher & QA**
+  - Researches supported Bedrock UI and official Script API capabilities.
+  - Produces compatibility notes and QA plans.
+  - Does not implement or begin unapproved phases.
+
 - **Qwen3-Coder-Plus — Backup Developer**
   - Supports implementation, code generation, debugging, and technical analysis when assigned.
   - Follows the project architecture and team rules.
@@ -27,10 +32,6 @@
 - **Claude — Lead Developer**
   - Expected to return.
   - Will resume approved implementation work when available.
-
-- **Gemini — Researcher & QA**
-  - Expected back shortly (project owner's update, 2026-12-26).
-  - Will resume research and testing work when available.
 
 ## Former Team Members
 
