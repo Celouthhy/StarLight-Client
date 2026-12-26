@@ -29,9 +29,9 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 
 ### TASK-005 — Qwen3-Coder-Plus Onboarding
 - Assigned to: Qwen3-Coder-Plus
-- Status: Awaiting acknowledgement
-- Goal: Read TEAM_ROLES.md, TEAM_RULES.md, project-status.md, and tasks/inbox.md; confirm understanding of role and project constraints.
-- Restriction: Do not modify source files or begin implementation during onboarding.
+- Status: Complete — onboarding briefing acknowledged; direct GitHub access unavailable in Qwen's current session.
+- Goal: Understand team role, project strategy, current status, and approval restrictions.
+- Next step: Provide relevant files, diffs, or specifications inline when assigning Qwen a task.
 
 ## Rules
 - Do not mark a task complete without evidence.
