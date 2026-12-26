@@ -54,25 +54,26 @@ C++ Core Revision 4:
 ## Team
 
 ### Active
-- ChatGPT: Architect & Coordinator
-- Claude: Lead Developer (TASK-001 implementation planning; TASK-010 source/dependency audit lead)
-- Grok: Independent Code Reviewer (TASK-004 review submitted; TASK-010 review pending availability)
-- Gemini: Researcher & QA (TASK-003 submitted; TASK-006 and TASK-010 research)
-- Qwen3-Coder-Plus: Static QA & Validation Engineer / Backup Developer (TASK-007 and TASK-010 static review; current xKiro session has no direct GitHub access)
+- ChatGPT: Architect & Coordinator.
+- Qwen3-Coder-Plus: Active Static QA / License & Provenance Verifier / Backup Developer. Project Owner reports approximately 344k of 500k tokens remaining. Qwen can review scoped material supplied inline; its current xKiro session has no direct GitHub, browser, network or filesystem access.
+- Claude: Wrapping up. Preserve submitted work and do not assign large new tasks.
 
-### Removed
+### Temporarily unavailable
+- Gemini: Usage limit reached / unavailable. Keep submitted reports; no new assignments.
+- Grok: Usage limit reached / unavailable. TASK-010 independent review remains pending.
+
+### Former team members
 - Kimi: Removed from the team by the Project Owner on 2026-12-26. Historical records retained.
 
 ## Next Tasks
-1. Complete TASK-010's component/license/dependency map and Android GUI feasibility report.
-2. Gemini completes the Bedrock 26.71 phone integration specification under TASK-006.
-3. Claude reviews the 26.71 specification and prepares a scoped Phase 1A remediation plan.
-4. Verify and replace the reported corrupt pack_icon.png.
-5. Map each visual asset to verified 26.71 HUD paths/atlases or supported UI JSON.
-6. Qwen completes TASK-007 static validator review and obtains actual executed test evidence.
-7. Grok reviews candidate native GUI architecture and the repaired package when available.
-8. Import and test the approved smoke-test pack on OnePlus CPH2467 running Bedrock 26.71.
-9. Any native integration implementation or Phase 1B requires separate Project Owner approval.
+1. Finish TASK-010's dependency/license map, including unresolved discord-presence, rift, FreeType binary licensing and Doom provenance; retain the source-check addendum.
+2. Give Qwen selected source excerpts for a focused second-pass check where independent confirmation is useful.
+3. ChatGPT takes over the outstanding Bedrock 26.71 Android renderer/context and phone-integration research previously assigned to Gemini.
+4. Continue TASK-007 static validator review with Qwen; obtain actual executed test evidence before acceptance.
+5. Verify and replace the reported corrupt pack_icon.png.
+6. Map each visual asset to verified Bedrock 26.71 HUD paths/atlases or supported UI JSON.
+7. Import and test an approved smoke-test pack on OnePlus CPH2467 running Bedrock 26.71.
+8. Any native integration implementation or Phase 1B requires separate Project Owner approval.
 
 ## Approval Gates
 - TASK-010 is research/review only; no code or component is approved for integration yet.
@@ -103,3 +104,15 @@ The current Phase 1A prototype has not passed independent acceptance. Grok's rev
 - Qwen has acknowledged the task but has no GitHub, browser, network or filesystem access in its current session; inline source handoff is required before it can verify licenses.
 - ChatGPT will consolidate current evidence. This is not a substitute for an independent review.
 - TASK-010 remains open and research-only. No code/component integration is approved.
+
+
+## Latest TASK-010 / team update — 2026-12-26 (supersedes earlier capacity notes)
+
+- Qwen submitted a preliminary license/provenance report, now recorded at ai-team-hub/reviews/task-010-qwen-license-provenance.md.
+- ChatGPT independently checked the exact cited Flarial commit: root LICENSE is standard AGPL-3.0 text; CMake dependency refs and selected upstream license files are documented in the Qwen report's source verification addendum.
+- Upstream license checks resolved NuvolaEventSystem (MIT), libhat (MIT), safetyhook (BSL-1.0), and the EquinoxHouse JsonCpp fork (public-domain/MIT terms) at the refs checked.
+- Remaining provenance gaps include discord-presence, rift, the selected FreeType license for its imported prebuilt library, Doom's exact upstream GPL grant, and additional embedded/transitive components.
+- AGPL effects on a possible injected/combined StarLight client remain a fact-specific legal question. No conclusion that injection or online gameplay automatically makes StarLight an AGPL derivative has been made.
+- Qwen is active; Project Owner reports 344k/500k tokens. Its current xKiro session still lacks direct repository/browser/network/filesystem access, so provide scoped excerpts inline.
+- Claude is wrapping up. Gemini and Grok are at usage limits. Their submitted reports remain archived; no new work is assumed from them.
+- TASK-010 remains research-only. No source reuse or integration is approved.
