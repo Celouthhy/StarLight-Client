@@ -20,7 +20,7 @@ C++ Core Revision 4:
 ## Team
 - ChatGPT: Architect & Coordinator
 - Claude: Lead Developer (temporarily away)
-- Qwen3-Coder-Plus: Backup Developer (new member; onboarding pending)
+- Qwen3-Coder-Plus: Backup Developer (onboarding acknowledged; awaiting task assignment)
 - Kimi: Backup Developer (temporarily unavailable; not removed)
 - Grok: Independent Code Reviewer (connected)
 - Gemini: Researcher & QA (temporarily away)
@@ -31,7 +31,7 @@ C++ Core Revision 4:
 3. Review Bedrock texture paths.
 4. Decide whether Phase 1B can begin.
 5. Test approved pack on Chromebook and OnePlus.
-6. Complete Qwen3-Coder-Plus onboarding and confirm repository access.
+6. Assign Qwen3-Coder-Plus a suitable task; provide necessary files or diffs inline because its current session has no direct repository access.
 
 ## Approval Gates
 - Phase 1B is not authorized yet.
