@@ -127,3 +127,13 @@ The current Phase 1A prototype has not passed independent acceptance. Grok's rev
 - SHA-256: 83e15f62460400a010118762ed8e511b7fc3bdac8e592734328e54ee2de899b5.
 - Device import and in-game HUD rendering are pending. Import success alone will not count as a HUD override pass.
 - Full record: ai-team-hub/reviews/task-011-one-heart-smoke-test.md.
+
+
+## TASK-012 — Android Bedrock Base Evaluation (2026-12-26)
+
+- Research report: ai-team-hub/reviews/task-012-android-bedrock-base-evaluation.md.
+- **BedrockTools** is the strongest native-mod candidate reviewed: MIT, Android ARM64, C++20, public SDK/events and HUD/Zoom modules. It requires LeviLauncher + Preloader; latest v1.5.18 release is from Dec 18. The release history documents Bedrock 26.70 support in v1.5.15, but does not establish 26.71 support.
+- **CaramelClient** is the most complete full-launcher/app architecture reviewed: Apache-2.0 root project, Android ARM64, launcher + SweetLoader native runtime. Its published signature-rule table currently tops out at 1.26.66.01 and its documented workflow requires importing a user-owned APK rather than launching the system-installed Google Play copy directly. 26.71 support is not established.
+- **Xelo Client** is a secondary Android Bedrock client reference under GPL-3.0; README lists key features still incomplete.
+- ApexAntLamina's README states its Android-specific modifications are All Rights Reserved; no reuse without explicit permission.
+- **No base selected, forked or copied.** The decision is pending exact target-version confirmation and device compatibility review.
