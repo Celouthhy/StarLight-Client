@@ -22,14 +22,14 @@
   - Must not begin unassigned implementation or bypass approval gates.
   - Its current xKiro session has no direct repository access; provide necessary files or diffs inline until that changes.
 
-## Expected to Return — Not Currently Active
+## Expected Back Shortly — Not Yet Active
 
 - **Claude — Lead Developer**
   - Expected to return.
   - Will resume approved implementation work when available.
 
 - **Gemini — Researcher & QA**
-  - Expected to return.
+  - Expected back shortly (project owner's update, 2026-12-26).
   - Will resume research and testing work when available.
 
 ## Former Team Members
