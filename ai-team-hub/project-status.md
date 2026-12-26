@@ -19,17 +19,24 @@ C++ Core Revision 4:
 
 ## Team
 - ChatGPT: Architect & Coordinator
-- Claude: Lead Developer
-- Kimi: Backup Developer
-- Grok: Independent Code Reviewer
-- Gemini: Researcher & QA
+- Claude: Lead Developer (temporarily away)
+- Qwen3-Coder-Plus: Backup Developer (new member; onboarding pending)
+- Kimi: Backup Developer (temporarily unavailable; not removed)
+- Grok: Independent Code Reviewer (connected)
+- Gemini: Researcher & QA (temporarily away)
 
 ## Next Tasks
-1. Inspect Kimi's Phase 1A ZIP.
+1. Obtain and inspect Kimi's Phase 1A ZIP.
 2. Verify assets and manifest.
 3. Review Bedrock texture paths.
 4. Decide whether Phase 1B can begin.
 5. Test approved pack on Chromebook and OnePlus.
+6. Complete Qwen3-Coder-Plus onboarding and confirm repository access.
+
+## Approval Gates
+- Phase 1B is not authorized yet.
+- No native integration until licensing and technical requirements are verified.
+- C++ Core R4 remains frozen unless the project owner approves a change.
 
 ## Important
-No native integration until licensing and technical requirements are verified.
+The Phase 1A acceptance is provisional, not a completed independent verification.
