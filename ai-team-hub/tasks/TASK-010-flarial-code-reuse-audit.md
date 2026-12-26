@@ -99,3 +99,12 @@ Important: Dear ImGui is a GUI toolkit, not a Minecraft injector. Its standalone
 - https://github.com/ocornut/imgui
 - https://github.com/ocornut/imgui/blob/master/LICENSE.txt
 
+
+
+## Progress update — 2026-12-26
+
+- Claude: source/dependency audit submitted; report at ai-team-hub/reviews/task-010-claude-source-audit.md.
+- Gemini: initial Android GUI compatibility findings submitted; report at ai-team-hub/reviews/task-010-gemini-android-feasibility.md. A follow-up is needed on Bedrock's actual rendering API/context on the OnePlus CPH2467; this remains unverified.
+- Qwen: acknowledged the license/provenance task but cannot access GitHub URLs/files in its session. It has requested the task spec, preliminary findings and source excerpts inline. No completed verification report yet.
+- Grok: independent review remains pending availability.
+- Preliminary direction: reject Flarial-authored code as a reuse candidate for this Android target; retain current upstream Dear ImGui as a candidate only. No integration approved.
