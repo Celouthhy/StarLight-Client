@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "StarLight Visual Assets — Prototype",
+    "description": "Original UI asset prototype. Not yet wired to Bedrock UI definitions.",
+    "uuid": "6cd4d856-9373-4ae1-ace1-8122e26e1cf8",
+    "version": [0, 1, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "03b16abc-30d6-4c72-99e4-70755585c37d",
+      "version": [0, 1, 0]
+    }
+  ]
+}
