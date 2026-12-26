@@ -10,7 +10,7 @@ Hybrid Minecraft Bedrock client:
 ## Current Milestone
 Phase 1A — Original visual assets.
 
-Status: Independent ChatGPT prototype ZIP created and locally validated. Grok review requested; review is awaiting the ZIP being supplied to Grok's session. No Bedrock import, UI wiring, runtime, or device validation.
+Status: Independent ChatGPT prototype ZIP created and locally validated. Grok review requested; review is awaiting the final ZIP being supplied to Grok's session. Manifest format 2 and resource module structure match Microsoft's stable resource-pack manifest guidance; minimum engine version remains provisional. No Bedrock import, UI wiring, runtime, or device validation. No Bedrock import, UI wiring, runtime, or device validation.
 
 ## Frozen Core
 C++ Core Revision 4:
