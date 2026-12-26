@@ -5,6 +5,21 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 
 ## Active Tasks
 
+### TASK-010 — Flarial Code-Reuse Audit
+- Lead: Claude — source/dependency map.
+- Parallel Android research: Gemini — Dear ImGui Android/GLES feasibility.
+- Parallel license/provenance cross-check: Qwen3-Coder-Plus.
+- Independent reviewer: Grok — pending availability.
+- Architect: ChatGPT.
+- Status: **Active — research/review only.**
+- Goal: identify exact Flarial components that may be reusable, distinguish Flarial-authored AGPL code from separately licensed third-party dependencies, and assess Dear ImGui Android/GLES as a GUI foundation.
+- Target: native Android injectable StarLight client for Bedrock 26.71 on OnePlus CPH2467; resource pack remains an independent visual layer.
+- Task specification: ai-team-hub/tasks/TASK-010-flarial-code-reuse-audit.md
+- Preliminary audit: ai-team-hub/reviews/task-010-preliminary-audit.md
+- Main preliminary finding: upstream Dear ImGui (MIT) Android + GLES backends are a stronger candidate than copying Flarial's Windows ClickGUI. The standalone sample does not prove Minecraft injection compatibility.
+- Restrictions: No copying, porting, implementation, asset changes, pack changes or native integration. No AGPL Flarial code reuse without a separate Project Owner licensing decision. Do not touch frozen C++ Core R4. No Phase 1B.
+- Deliverables: path-by-path component/dependency map, Android integration feasibility note, license/provenance matrix, independent review, and final recommendation.
+
 ### TASK-001 — Phase 1A Prototype Remediation & Integration
 - Lead: Claude — Lead Developer (available; implementation begins after the target-version integration specification is reviewed).
 - Architect: ChatGPT
@@ -12,37 +27,37 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 - Reviewer: Grok
 - Status: **Needs major rework** — Grok's independent review was received on 2026-12-26.
 - Primary target: **Minecraft Bedrock 26.71 on OnePlus CPH2467 (confirmed by Project Owner).**
-- Current prototype directory: `ai-team-hub/reviews/starlight-phase1a-chatgpt-prototype/`
-- Original prototype commit: `bd4b86943f54589cfc3f91c7b2a0f0cefb4e3cc0`
-- Review report: `ai-team-hub/reviews/task-004-grok-phase1a-review.md`
-- Critical findings: `pack_icon.png` reported corrupt; no verified vanilla HUD texture-path/atlas mapping or UI JSON binding.
+- Current prototype directory: ai-team-hub/reviews/starlight-phase1a-chatgpt-prototype/
+- Original prototype commit: bd4b86943f54589cfc3f91c7b2a0f0cefb4e3cc0
+- Review report: ai-team-hub/reviews/task-004-grok-phase1a-review.md
+- Critical findings: pack_icon.png reported corrupt; no verified vanilla HUD texture-path/atlas mapping or UI JSON binding.
 - Device scope: Phone first. Chromebook compatibility is deferred.
 - Restrictions: Do not call this a working HUD pack. No Phase 1B. No changes to frozen C++ Core R4.
 
 ### TASK-007 — Phase 1A Static Asset & Manifest Validation
 - Assigned to: Qwen3-Coder-Plus — Static QA & Validation Engineer.
-- Status: **Assigned; awaiting Qwen's script/report.**
+- Status: **Assigned; awaiting independent review and executed test evidence.**
 - Goal: Produce a standalone Python validator for the existing Phase 1A prototype. This is an independent, non-destructive QA task.
-- Inputs: Provide Qwen with the prototype files, especially `manifest.json`, `ASSET_INVENTORY.md`, and all PNG assets from `ai-team-hub/reviews/starlight-phase1a-chatgpt-prototype/`.
+- Inputs: prototype files, especially manifest.json, ASSET_INVENTORY.md, and all PNG assets from ai-team-hub/reviews/starlight-phase1a-chatgpt-prototype/.
 - Required checks:
   1. PNG files open and fully decode; report dimensions, color mode, and alpha/transparency presence.
   2. Manifest parses as JSON; required fields and UUID formats are checked; UUIDs are unique.
-  3. Actual PNG inventory is compared with `ASSET_INVENTORY.md`; report missing and unexpected files.
+  3. Actual PNG inventory is compared with ASSET_INVENTORY.md; report missing and unexpected files.
   4. Output a clear PASS/FAIL summary and actionable findings; include instructions to run the script.
 - Deliverables: Python script, sample output/report format, and brief explanation of limitations.
-- Restrictions: Do not edit or regenerate any source assets; do not rewrite the manifest; do not implement UI JSON, atlas mappings, or Bedrock integration; do not claim Bedrock 26.71 runtime compatibility; do not touch C++ Core R4.
-- Workflow note: Qwen's current xKiro session has no direct GitHub access. Send the required source files/content directly in Qwen chat; the Architect will handle repository integration after review.
+- Restrictions: Do not edit or regenerate source assets; do not rewrite the manifest; do not implement UI JSON, atlas mappings or Bedrock integration; do not claim Bedrock 26.71 runtime compatibility; do not touch C++ Core R4.
+- Workflow note: Qwen's current xKiro session has no direct GitHub access. Provide required source files/content directly in Qwen chat; the Architect handles repository integration after review.
 
 ### TASK-004 — Independent Phase 1A Review
 - Assigned to: Grok
 - Status: **Complete — report received 2026-12-26. Verdict: NEEDS MAJOR REWORK.**
-- Report: `ai-team-hub/reviews/task-004-grok-phase1a-review.md`
-- Follow-up: Review the repaired 26.71 phone-targeted package after a separate request.
+- Report: ai-team-hub/reviews/task-004-grok-phase1a-review.md
+- Follow-up: Review the repaired 26.71 phone-targeted package after a separate repair assignment.
 
 ### TASK-003 — Bedrock UI & Script API Research
 - Assigned to: Gemini
 - Status: Initial report submitted on 2026-12-26; coordinator spot-check completed.
-- Report: `ai-team-hub/reviews/task-003-gemini-research.md`
+- Report: ai-team-hub/reviews/task-003-gemini-research.md
 - Restrictions: Research only; no implementation, no Phase 1B, and no C++ Core R4 changes.
 
 ### TASK-006 — Bedrock 26.71 Phone Integration Research
