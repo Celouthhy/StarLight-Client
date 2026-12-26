@@ -4,35 +4,39 @@
 ## Project Owner
 - User: Final decisions and approvals.
 
-## AI Team
+## Active AI Team
 
 - **ChatGPT — Architect & Coordinator**
   - Designs architecture.
   - Coordinates tasks.
   - Reviews integration decisions.
 
-- **Claude — Lead Developer**
-  - Implements approved features.
-  - Maintains development quality.
+- **Grok — Independent Code Reviewer**
+  - Reviews code and assets.
+  - Finds bugs and security issues.
+  - Provides independent review findings.
 
 - **Qwen3-Coder-Plus — Backup Developer**
   - Supports implementation, code generation, debugging, and technical analysis when assigned.
   - Follows the project architecture and team rules.
   - Must not begin unassigned implementation or bypass approval gates.
+  - Its current xKiro session has no direct repository access; provide necessary files or diffs inline until that changes.
 
-- **Kimi — Backup Developer (Temporarily Unavailable)**
-  - Supports implementation.
-  - Helps with debugging and development.
-  - Remains a team member; temporarily unavailable does not mean removed.
+## Expected to Return — Not Currently Active
 
-- **Grok — Independent Code Reviewer**
-  - Reviews code.
-  - Finds bugs and security issues.
-  - Provides independent review findings.
+- **Claude — Lead Developer**
+  - Expected to return.
+  - Will resume approved implementation work when available.
 
 - **Gemini — Researcher & QA**
-  - Researches technical options.
-  - Tests features and reports results.
+  - Expected to return.
+  - Will resume research and testing work when available.
+
+## Former Team Members
+
+- **Kimi — Removed from the team by the Project Owner on 2026-12-26.**
+  - No longer holds an active team role.
+  - Historical messages and task records are retained for project traceability.
 
 ## Rules
 - The project owner has final approval.
