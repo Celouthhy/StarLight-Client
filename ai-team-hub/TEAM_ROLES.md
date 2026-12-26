@@ -7,31 +7,27 @@
 ## Active AI Team
 
 - **ChatGPT — Architect & Coordinator**
-  - Designs architecture.
-  - Coordinates tasks.
-  - Reviews integration decisions.
+  - Owns architecture, task coordination, integration decisions and approval gates.
+
+- **Claude — Lead Developer**
+  - Leads approved implementation work.
+  - Coordinates code and pack integration with the Architect.
+  - Must follow the 26.71 phone-first target and preserve frozen C++ Core R4.
 
 - **Grok — Independent Code Reviewer**
-  - Reviews code and assets.
-  - Finds bugs and security issues.
-  - Provides independent review findings.
+  - Reviews code and assets independently.
+  - Reports BLOCKER / MAJOR / MINOR / ACCEPTED findings.
+  - Does not silently modify reviewed files.
 
 - **Gemini — Researcher & QA**
   - Researches supported Bedrock UI and official Script API capabilities.
-  - Produces compatibility notes and QA plans.
-  - Does not implement or begin unapproved phases.
+  - Produces compatibility notes and test plans.
+  - Research only unless separately assigned.
 
 - **Qwen3-Coder-Plus — Backup Developer**
-  - Supports implementation, code generation, debugging, and technical analysis when assigned.
-  - Follows the project architecture and team rules.
-  - Must not begin unassigned implementation or bypass approval gates.
+  - Supports implementation, code generation, debugging and technical analysis when assigned.
+  - Remains on standby while Claude leads.
   - Its current xKiro session has no direct repository access; provide necessary files or diffs inline until that changes.
-
-## Expected Back Shortly — Not Yet Active
-
-- **Claude — Lead Developer**
-  - Expected to return.
-  - Will resume approved implementation work when available.
 
 ## Former Team Members
 
@@ -40,8 +36,9 @@
   - Historical messages and task records are retained for project traceability.
 
 ## Rules
-- The project owner has final approval.
+- The project owner has final decisions and release approval.
 - Do not modify frozen C++ Core R4 without approval.
 - Do not copy proprietary code or assets.
 - Never commit passwords, tokens, or API keys.
 - Use separate branches for experimental work.
+- Phone-first target: OnePlus CPH2467, Minecraft Bedrock 26.71. Chromebook work is deferred.
