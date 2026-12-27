@@ -151,3 +151,15 @@ The current Phase 1A prototype has not passed independent acceptance. Grok's rev
 - **Remaining operational validation (not a blocker to closing the research task):** identify the actual isolation mechanism used by LeviLauncher/Flarial; verify whether it provides separate world/resource-pack data; verify Xbox sign-in and Bedrock 26.71 parity if a second isolated install is pursued.
 - No files outside this project-status/team documentation were modified. No Core R4 changes, Phase 1B work, APK modification, or native integration were performed or authorized.
 - Research reports were provided in the project conversation by Gemini and Grok; no claim is made that their reports were independently verified against device logs.
+
+## TASK-006 — Bedrock 26.71 Phone Integration Research — 2026-12-27
+
+- **Status: Research report submitted; runtime/device validation pending.**
+- Report: ai-team-hub/reviews/task-006-chatgpt-integration-research.md.
+- Recommended first stable behavior-pack dependency: `@minecraft/server` 2.12.0, based on Mojang's 26.70 release notes; 2.13.0-beta is not the default. Exact 26.71 runtime load still requires a OnePlus test.
+- Current Mojang HUD sample provides candidate references for `heart_background`, XP bar textures and `selected_hotbar_slot`; most prototype assets (crosshair, hunger, armor, full hotbar and the 45×9 heart sheet) remain unmapped.
+- Script API supports documented camera FOV, input-state events and ScreenDisplay text; it does not establish native Android drawing, OS-level raw input or hardware FPS telemetry.
+- Android renderer/backend on Bedrock 26.71 / OnePlus CPH2467 remains **UNVERIFIED**. The Android OpenGL ES minimum requirement is not proof of the active backend.
+- Android app overlays are separate OS windows and do not grant Minecraft process/game-state access. The existing StarLight shell remains a launcher, not an injection layer.
+- Next validation: import/render the one-heart smoke test; load a minimal stable 2.12.0 behavior pack; test FOV, touch input and ScreenDisplay; record runtime renderer evidence if exposed.
+- No code/assets changed; no implementation, Phase 1B or Core R4 changes authorized.
