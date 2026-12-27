@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="#10191C" android:fillViewport="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -25,7 +26,7 @@
                 android:textSize="18sp" android:textStyle="bold" />
             <TextView android:id="@+id/gameDetail" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:layout_marginTop="5dp"
-                android:text="Looking for the official package." android:textColor="#9CB0B2"
+                android:text="Looking for the Minecraft package." android:textColor="#9CB0B2"
                 android:textSize="13sp" />
             <Button android:id="@+id/launchButton" android:layout_width="match_parent"
                 android:layout_height="52dp" android:layout_marginTop="16dp"
@@ -59,7 +60,7 @@
                 android:layout_marginTop="14dp" android:layout_marginBottom="14dp"
                 android:background="#304247" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="Profiles & game data" android:textColor="#F1F7F6"
+                android:text="Profiles &amp; game data" android:textColor="#F1F7F6"
                 android:textSize="16sp" android:textStyle="bold" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
