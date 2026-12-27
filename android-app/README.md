@@ -14,3 +14,10 @@ MB Loader's public source is not available. Its Play Store listing and public us
 
 ## Build
 Open this directory in Android Studio, or use the repository's Android CI workflow to build the debug APK.
+
+
+## Android shell review fixes
+- Package detection is refreshed in `onResume()`; the UI says "Minecraft package found" and does not claim Play Store provenance or verify the signing certificate.
+- Android 15 edge-to-edge system-bar and display-cutout insets are applied through AndroidX Core.
+- Debug preview builds use a stable, repository-visible **debug-only** signing key so repeated CI builds can update the same installation. This key is public by design and must never be used for a production/release build.
+- The Gradle Wrapper is checked in at the repository root of this Android project. CI invokes it rather than a separately installed Gradle version.
