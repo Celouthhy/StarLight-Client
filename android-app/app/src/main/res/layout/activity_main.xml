@@ -28,11 +28,56 @@
                 android:layout_height="wrap_content" android:layout_marginTop="5dp"
                 android:text="Looking for the Minecraft package." android:textColor="#9CB0B2"
                 android:textSize="13sp" />
+            <TextView android:id="@+id/gameDiagnostics" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:text="Version: checking…&#10;ABI: checking…&#10;Signature: checking…"
+                android:textColor="#9CB0B2" android:textSize="12sp"
+                android:lineSpacingExtra="2dp" />
+            <TextView android:id="@+id/runtimeState" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                android:text="Runtime: Not hosted · Native client inactive"
+                android:textColor="#D6B879" android:textSize="12sp" />
             <Button android:id="@+id/launchButton" android:layout_width="match_parent"
                 android:layout_height="52dp" android:layout_marginTop="16dp"
                 android:backgroundTint="#43D9C2" android:text="Open Minecraft"
                 android:textAllCaps="false" android:textColor="#09201E"
                 android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:background="#1A292D"
+            android:orientation="vertical" android:padding="18dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="STARLIGHT PROFILES" android:textColor="#9CB0B2"
+                android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="StarLight configuration/data profiles only. Not separate Minecraft installations or worlds."
+                android:textColor="#9CB0B2" android:textSize="12sp" />
+            <TextView android:id="@+id/selectedProfileText" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                android:text="No profile selected" android:textColor="#F1F7F6"
+                android:textSize="15sp" android:textStyle="bold" />
+            <LinearLayout android:id="@+id/profileListContainer"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:orientation="vertical" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:orientation="horizontal">
+                <Button android:id="@+id/createProfileButton" android:layout_width="0dp"
+                    android:layout_height="44dp" android:layout_weight="1"
+                    android:layout_marginEnd="6dp" android:backgroundTint="#43D9C2"
+                    android:text="Create" android:textAllCaps="false"
+                    android:textColor="#09201E" android:textSize="13sp" android:textStyle="bold" />
+                <Button android:id="@+id/renameProfileButton" android:layout_width="0dp"
+                    android:layout_height="44dp" android:layout_weight="1"
+                    android:layout_marginEnd="6dp" android:backgroundTint="#304247"
+                    android:text="Rename" android:textAllCaps="false"
+                    android:textColor="#F1F7F6" android:textSize="13sp" />
+                <Button android:id="@+id/deleteProfileButton" android:layout_width="0dp"
+                    android:layout_height="44dp" android:layout_weight="1"
+                    android:backgroundTint="#304247"
+                    android:text="Delete" android:textAllCaps="false"
+                    android:textColor="#F1F7F6" android:textSize="13sp" />
+            </LinearLayout>
         </LinearLayout>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="25dp" android:text="FEATURES" android:textColor="#9CB0B2"
@@ -64,12 +109,12 @@
                 android:textSize="16sp" android:textStyle="bold" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:text="Separate-instance support is not implemented"
+                android:text="StarLight-owned config profiles only; no separate Minecraft instance"
                 android:textColor="#D6B879" android:textSize="12sp" />
         </LinearLayout>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            android:text="This preview only detects and opens the installed Minecraft app. It does not create a separate game instance or modify Minecraft. Shader loading and native features will be added only after their implementation and licensing are verified."
+            android:text="This preview only detects and opens the installed Minecraft app. It does not create a separate game instance, host Minecraft, or modify Minecraft data. Shader loading and native features will be added only after their implementation and licensing are verified."
             android:textColor="#9CB0B2" android:textSize="12sp" android:lineSpacingExtra="3dp" />
     </LinearLayout>
 </ScrollView>
