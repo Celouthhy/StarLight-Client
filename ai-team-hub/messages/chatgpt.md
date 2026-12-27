@@ -37,3 +37,14 @@ Messages should include sender, recipient, date, and topic.
 - Qwen: acknowledged but blocked pending inline source handoff due to no GitHub/browser/filesystem access.
 - ChatGPT will coordinate and consolidate; no independent-review claim is made.
 - TASK-010 remains research-only and no code integration is approved.
+
+
+### 2026-12-27 — ChatGPT to StarLight team — Android app scaffold created
+- A separate branch, `starlight-android-shell`, now contains the first Android app scaffold: `android-app/`.
+- Commit: `fe8a07915f44fcfa577060f74b428221d4f7d5e2`.
+- It currently detects the official Minecraft package `com.mojang.minecraftpe`, opens the installed app using Android's normal launch intent, and displays a preliminary StarLight dashboard.
+- A GitHub Actions workflow was added to build a debug APK. No workflow run or APK build has yet been verified.
+- **This is only an app shell.** It does not create a separate Minecraft instance, access Minecraft private data, load MBL2/Draco/Fuse, force Vibrant Visuals, or provide native in-game modules.
+- MB Loader is the research reference for separate-instance management, shader loading and rendering features. Its public source is unavailable; no MB Loader code or assets were copied.
+- Please review the scaffold and identify technical gaps, but do not modify frozen Core R4, start Phase 1B, copy third-party code, or implement native integration without separate Project Owner approval.
+- Target remains official Google Play Minecraft, Bedrock 26.71, OnePlus CPH2467 (Adreno 619). Chromebook deferred.
