@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#10191C" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="22dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="STARLIGHT" android:textColor="#43D9C2" android:textSize="13sp"
+            android:textStyle="bold" android:letterSpacing="0.18" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="Your Bedrock, enhanced."
+            android:textColor="#F1F7F6" android:textSize="27sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="7dp" android:text="Android preview · 0.1.0"
+            android:textColor="#9CB0B2" android:textSize="13sp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:background="#1A292D"
+            android:orientation="vertical" android:padding="18dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="MINECRAFT INSTALLATION" android:textColor="#9CB0B2"
+                android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:id="@+id/gameStatus" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="9dp"
+                android:text="Checking for Minecraft…" android:textColor="#F1F7F6"
+                android:textSize="18sp" android:textStyle="bold" />
+            <TextView android:id="@+id/gameDetail" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:text="Looking for the official package." android:textColor="#9CB0B2"
+                android:textSize="13sp" />
+            <Button android:id="@+id/launchButton" android:layout_width="match_parent"
+                android:layout_height="52dp" android:layout_marginTop="16dp"
+                android:backgroundTint="#43D9C2" android:text="Open Minecraft"
+                android:textAllCaps="false" android:textColor="#09201E"
+                android:textStyle="bold" />
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="25dp" android:text="FEATURES" android:textColor="#9CB0B2"
+            android:textSize="11sp" android:textStyle="bold" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:background="#1A292D"
+            android:orientation="vertical" android:padding="16dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Shader Loader" android:textColor="#F1F7F6" android:textSize="16sp"
+                android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" android:text="MBL2 / Draco / Fuse research pending"
+                android:textColor="#D6B879" android:textSize="12sp" />
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:layout_marginTop="14dp" android:layout_marginBottom="14dp"
+                android:background="#304247" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Force Vibrant Visuals" android:textColor="#F1F7F6"
+                android:textSize="16sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="Not connected to the game runtime yet"
+                android:textColor="#D6B879" android:textSize="12sp" />
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:layout_marginTop="14dp" android:layout_marginBottom="14dp"
+                android:background="#304247" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Profiles & game data" android:textColor="#F1F7F6"
+                android:textSize="16sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="Separate-instance support is not implemented"
+                android:textColor="#D6B879" android:textSize="12sp" />
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="This preview only detects and opens the installed Minecraft app. It does not create a separate game instance or modify Minecraft. Shader loading and native features will be added only after their implementation and licensing are verified."
+            android:textColor="#9CB0B2" android:textSize="12sp" android:lineSpacingExtra="3dp" />
+    </LinearLayout>
+</ScrollView>
