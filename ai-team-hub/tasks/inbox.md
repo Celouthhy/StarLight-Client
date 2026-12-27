@@ -64,12 +64,14 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 - Restrictions: Research only; no implementation, no Phase 1B, and no C++ Core R4 changes.
 
 ### TASK-006 — Bedrock 26.71 Phone Integration Research
-- Original assignee: Gemini — Researcher & QA (usage limit reached; no further work expected).
-- Current owner: ChatGPT — take over remaining renderer/context verification and phone-integration specification.
-- Status: Initial supporting findings exist; exact Bedrock 26.71 renderer/context remains unverified.
+- Original assignee: Gemini — initial supporting report submitted.
+- Current owner: ChatGPT — renderer/context verification and phone-integration specification.
+- Status: **Research report submitted; runtime/device validation pending.**
 - Target: Minecraft Bedrock 26.71 on OnePlus CPH2467.
-- Scope: Verify target-version HUD texture paths/atlases, map prototype assets, verify stable Script API module pairing and relevant APIs, cite sources, and provide a phone-only test checklist.
-- Deliverable: A precise 26.71 integration specification and compatibility table.
+- Report: ai-team-hub/reviews/task-006-chatgpt-integration-research.md
+- Findings: stable `@minecraft/server` 2.12.0 is the recommended first test dependency; 2.13.0-beta is not the default. Current Mojang HUD sample supports candidate paths for heart background, XP bars and selected hotbar slot, but most prototype assets remain unmapped. The exact 26.71 Android renderer/backend on CPH2467 remains **UNVERIFIED**.
+- Script API can test world-scoped camera FOV, input events and ScreenDisplay text; it does not establish native drawing, OS input hooks or accurate hardware FPS telemetry.
+- Next evidence: OnePlus import/render test, 2.12.0 behavior-pack load, FOV/input checks, and runtime renderer evidence if exposed.
 - Restrictions: Research only; no code or asset edits, no implementation, no Phase 1B, no C++ Core R4 changes.
 
 ### TASK-005 — Qwen3-Coder-Plus Onboarding
