@@ -55,15 +55,16 @@ C++ Core Revision 4:
 
 ### Active
 - ChatGPT: Architect & Coordinator.
-- Qwen3-Coder-Plus: Active Static QA / License & Provenance Verifier / Backup Developer. Project Owner reports approximately 344k of 500k tokens remaining. Qwen can review scoped material supplied inline; its current xKiro session has no direct GitHub, browser, network or filesystem access.
-- Claude: Wrapping up. Preserve submitted work and do not assign large new tasks.
+- Gemini: Researcher & QA.
+- Grok: Independent Reviewer / Research.
+- Antigravity: GitHub implementation and CI.
 
 ### Temporarily unavailable
-- Gemini: Usage limit reached / unavailable. Keep submitted reports; no new assignments.
-- Grok: Usage limit reached / unavailable. TASK-010 independent review remains pending.
+- Claude: Marked unavailable by the Project Owner on 2026-12-27. Previously submitted work remains archived.
+- Qwen3-Coder-Plus: Marked unavailable by the Project Owner on 2026-12-27. Previously submitted work remains archived.
 
 ### Former team members
-- Kimi: Removed from the team by the Project Owner on 2026-12-26. Historical records retained.
+- Kimi: Removed by the Project Owner on 2026-12-26. Historical records retained.
 
 ## Next Tasks
 1. Finish TASK-010's dependency/license map, including unresolved discord-presence, rift, FreeType binary licensing and Doom provenance; retain the source-check addendum.
@@ -137,3 +138,16 @@ The current Phase 1A prototype has not passed independent acceptance. Grok's rev
 - **Xelo Client** is a secondary Android Bedrock client reference under GPL-3.0; README lists key features still incomplete.
 - ApexAntLamina's README states its Android-specific modifications are All Rights Reserved; no reuse without explicit permission.
 - **No base selected, forked or copied.** The decision is pending exact target-version confirmation and device compatibility review.
+
+
+## TASK-014 — Separate Bedrock Instance Research — 2026-12-27
+
+- **Status: COMPLETE — research and independent review accepted.**
+- Gemini submitted the four-approach comparison: Android Work Profile/OEM app cloning, virtualization containers, APK repackaging, and a dual-build StarLight shell paired with OS-level profile isolation.
+- Grok independently reviewed the report and accepted the comparison and product boundaries.
+- Product decision: do not redistribute, bundle, repackage, or modify Mojang's Minecraft APK. Virtualization containers are not a StarLight architecture foundation. Keep StarLight decoupled from the official Bedrock binary.
+- Preferred QA direction: use an official Minecraft installation in an isolated Android user/work profile if available; a shell alone does not create a second Bedrock instance.
+- Project Owner clarified that Minecraft already runs through the owner's existing LeviLauncher/Flarial setup. This confirms those tools work in the owner's setup, but does **not** establish that OxygenOS built-in App Cloner or Android Work Profile is the mechanism.
+- **Remaining operational validation (not a blocker to closing the research task):** identify the actual isolation mechanism used by LeviLauncher/Flarial; verify whether it provides separate world/resource-pack data; verify Xbox sign-in and Bedrock 26.71 parity if a second isolated install is pursued.
+- No files outside this project-status/team documentation were modified. No Core R4 changes, Phase 1B work, APK modification, or native integration were performed or authorized.
+- Research reports were provided in the project conversation by Gemini and Grok; no claim is made that their reports were independently verified against device logs.
