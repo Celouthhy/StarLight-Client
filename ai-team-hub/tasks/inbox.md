@@ -5,6 +5,18 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 
 ## Active Tasks
 
+### TASK-017 — Android Package Discovery & Profile Manager
+- Implementation lead: Antigravity — approved, dedicated implementation branch required.
+- Independent reviewer: Gemini.
+- Architect: ChatGPT.
+- Status: **Approved for implementation; awaiting Antigravity handoff and code submission.**
+- Goal: extend the existing Android shell with non-invasive discovery of the official installed Minecraft package, version/ABI/signature metadata, and StarLight-owned profile metadata/directories.
+- Scope: PackageManager discovery; diagnostic package identity metadata; create/list/select/rename/delete StarLight-owned profiles; persistence and safe deletion; tests and CI.
+- Boundaries: no Minecraft Activity hosting, game library extraction/loading, APK/split copying, JNI, hooks, injection, native runtime, Preloader/GlossHook, auth or integrity bypasses, in-game features, Phase 1B, GUI redesign, or C++ Core R4 changes.
+- Existing official Minecraft launch behavior must remain intact and separate from profile management.
+- Task specification: ai-team-hub/tasks/TASK-017-android-package-discovery-profile-manager.md
+- Completion requires Antigravity implementation, Gemini independent review, and Project Owner device acceptance.
+
 ### TASK-010 — Flarial Code-Reuse Audit
 - Source audit: Claude — submitted; wrapping up, no large new assignment.
 - Android/GLES research: Gemini — initial findings submitted; unavailable at usage limit. ChatGPT takes over remaining Bedrock 26.71 research.
