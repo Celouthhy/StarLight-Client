@@ -137,3 +137,12 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 - Excluded from reuse: ApexAntLamina Android changes are stated to be All Rights Reserved without permission.
 - Next: confirm exact game version string, then evaluate the leading runtime on that exact OnePlus game binary before selecting a base.
 - Restrictions: research only; no code copying, fork, implementation, Core R4 edits or Phase 1B.
+
+
+### TASK-013 — Android Launcher Shell Review & Remediation
+- Owner: ChatGPT — Architect & Coordinator.
+- Reviewer: Claude — read-only scaffold review submitted 2026-12-27.
+- Status: **Remediation committed; CI verification pending.**
+- Scope: fix the initial Android Preview XML build failure and apply Claude's recommendations: accurate package wording, `onResume()` refresh, Android 15 insets, checked-in Gradle Wrapper, and stable preview debug signing.
+- Specification: ai-team-hub/tasks/TASK-013-android-launcher-shell-remediation.md
+- Restrictions: launcher shell only; no separate instance, runtime loading, shader loader, Force Vibrant Visuals, injection, native modules, Core R4 changes, Phase 1B, or third-party code reuse.
