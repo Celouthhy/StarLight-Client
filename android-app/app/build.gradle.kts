@@ -17,4 +17,23 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+
+    signingConfigs {
+        create("preview") {
+            storeFile = file("starlight-preview.keystore")
+            storePassword = "starlight-preview"
+            keyAlias = "starlight-preview"
+            keyPassword = "starlight-preview"
+        }
+    }
+
+    buildTypes {
+        getByName("debug") {
+            signingConfig = signingConfigs.getByName("preview")
+        }
+    }
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.15.0")
 }
