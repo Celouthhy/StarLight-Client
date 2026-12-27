@@ -46,6 +46,17 @@ Full report: ai-team-hub/reviews/task-004-grok-phase1a-review.md.
 
 Gemini's initial research is recorded. TASK-006 is the exact-version follow-up for Bedrock 26.71 and OnePlus: verify HUD texture paths/atlases, map prototype assets, verify stable Script API pairing, and provide a phone-only test plan.
 
+## TASK-017 — Android Package Discovery & Profile Manager (2026-12-27)
+
+- **Status: APPROVED FOR IMPLEMENTATION — awaiting Antigravity handoff and code submission.**
+- Implementation lead: Antigravity; independent reviewer: Gemini; architect: ChatGPT.
+- Goal: add non-invasive official Minecraft package discovery (package/version/ABI/signature metadata) and StarLight-owned profile metadata/directories to the existing Android shell.
+- Implementation must use a dedicated branch and preserve the existing package-launch behavior.
+- Profile records and directories belong only to StarLight's private storage. They do not create separate Minecraft installations, worlds, accounts, or game data.
+- Hard exclusions: no Minecraft Activity hosting, APK/split extraction or copying, game-library loading, JNI, native hooks, injection, Preloader/GlossHook, authentication or integrity bypasses, in-game features, Phase 1B, GUI redesign, or C++ Core R4 changes.
+- Completion requires successful CI, device validation on OnePlus CPH2467, Gemini independent review, and Project Owner acceptance.
+- Full task specification: ai-team-hub/tasks/TASK-017-android-package-discovery-profile-manager.md.
+
 ## Frozen Core
 C++ Core Revision 4:
 - Frozen.
