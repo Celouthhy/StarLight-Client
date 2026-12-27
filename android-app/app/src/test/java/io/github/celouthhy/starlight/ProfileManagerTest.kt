@@ -91,17 +91,70 @@ class ProfileManagerTest {
     }
 
     @Test
-    fun failedDeletionPreservesMetadataAndSelection() {
-        val root = tempFolder.newFolder("fail-delete")
-        val manager = ProfileManager(rootDir = root, deleteDir = { false })
+    fun directoryRenameFailurePreservesMetadataDirectoryAndSelection() {
+        val root = tempFolder.newFolder("rename-fail")
+        val manager = ProfileManager(rootDir = root, renameDir = { _, _ -> false })
         val p1 = (manager.create("KeepMe") as ProfileResult.Success).value
         val dir1 = manager.getProfileDir(p1.id)!!
+        File(dir1, "data.txt").writeText("intact")
 
         val result = manager.delete(p1.id)
         assertTrue(result is ProfileResult.Failure)
         assertTrue(dir1.exists())
+        assertEquals("intact", File(dir1, "data.txt").readText())
         assertEquals(1, manager.list().size)
         assertEquals(p1.id, manager.getSelected()?.id)
+    }
+
+    @Test
+    fun metadataPersistenceFailureAfterStagingRestoresDirectoryAndMetadata() {
+        val root = tempFolder.newFolder("persist-fail-delete")
+        val manager = newManager(root)
+        val p1 = (manager.create("RestoreMe") as ProfileResult.Success).value
+        val dir1 = manager.getProfileDir(p1.id)!!
+        File(dir1, "data.txt").writeText("still-here")
+
+        val metadataFile = File(root, "profiles.tsv")
+        assertTrue(metadataFile.delete())
+        assertTrue(metadataFile.mkdirs())
+        File(metadataFile, "blocker").writeText("prevent replace")
+
+        val result = manager.delete(p1.id)
+        assertTrue(result is ProfileResult.Failure)
+        assertEquals(1, manager.list().size)
+        assertEquals(p1.id, manager.getSelected()?.id)
+        assertTrue(dir1.exists())
+        assertEquals("still-here", File(dir1, "data.txt").readText())
+    }
+
+    @Test
+    fun cleanupFailureAfterMetadataPersistenceKeepsProfileDeleted() {
+        val root = tempFolder.newFolder("cleanup-fail")
+        val manager = ProfileManager(rootDir = root, deleteDir = { false })
+        val p1 = (manager.create("DeletedProfile") as ProfileResult.Success).value
+        val dir1 = manager.getProfileDir(p1.id)!!
+
+        val result = manager.delete(p1.id)
+        assertTrue(result is ProfileResult.Success)
+        assertTrue(manager.list().isEmpty())
+        assertNull(manager.getSelected())
+        assertFalse(dir1.exists())
+
+        val stagedLeftovers = root.listFiles().orEmpty()
+            .filter { it.name.startsWith(ProfileManager.PENDING_DELETE_PREFIX) }
+        assertEquals(1, stagedLeftovers.size)
+    }
+
+    @Test
+    fun startupRecoveryRemovesLeftoverPendingDeleteDirectories() {
+        val root = tempFolder.newFolder("recovery")
+        val orphan = File(root, "${ProfileManager.PENDING_DELETE_PREFIX}p_abcdef123456_999")
+        assertTrue(orphan.mkdirs())
+        File(orphan, "stale.txt").writeText("remove")
+
+        val manager = newManager(root)
+        assertFalse(orphan.exists())
+        assertTrue(manager.list().isEmpty())
     }
 
     @Test

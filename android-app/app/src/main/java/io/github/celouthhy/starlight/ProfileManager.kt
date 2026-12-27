@@ -32,7 +32,8 @@ sealed class ProfileResult<out T> {
 class ProfileManager(
     private val rootDir: File,
     private val clockMs: () -> Long = { System.currentTimeMillis() },
-    private val deleteDir: (File) -> Boolean = { it.deleteRecursively() }
+    private val deleteDir: (File) -> Boolean = { it.deleteRecursively() },
+    private val renameDir: (File, File) -> Boolean = { src, dst -> src.renameTo(dst) }
 ) {
     private val metadataFile = File(rootDir, "profiles.tsv")
     private val profiles = mutableListOf<StarLightProfile>()
@@ -41,6 +42,7 @@ class ProfileManager(
     init {
         ensureRoot()
         load()
+        recoverPendingDeletes()
     }
 
     fun list(): List<StarLightProfile> = profiles.toList()
@@ -127,26 +129,64 @@ class ProfileManager(
 
         val removed = profiles[index]
         val prevSelected = selectedProfileId
-        return try {
-            val dir = getProfileDir(id)
-            if (dir != null && dir.exists()) {
-                val deleted = deleteDir(dir)
-                if (!deleted || dir.exists()) {
-                    return ProfileResult.Failure("Could not delete profile directory.")
-                }
+        val dir = getProfileDir(id)
+            ?: return ProfileResult.Failure("Invalid profile directory.")
+        var stagedDir: File? = null
+
+        if (dir.exists()) {
+            val candidate = File(rootDir, "$PENDING_DELETE_PREFIX${id}_${clockMs()}").canonicalFile
+            val rootCanonical = rootDir.canonicalFile
+            if (candidate.parentFile != rootCanonical) {
+                return ProfileResult.Failure("Invalid staging directory.")
             }
+            if (!renameDir(dir, candidate)) {
+                return ProfileResult.Failure("Could not stage profile directory for deletion.")
+            }
+            stagedDir = candidate
+        }
+
+        return try {
             profiles.removeAt(index)
             if (selectedProfileId == id) {
                 selectedProfileId = profiles.firstOrNull()?.id
             }
             save()
+            // Metadata is durably committed; clean up staged directory best-effort.
+            if (stagedDir != null && stagedDir.exists()) {
+                deleteDir(stagedDir)
+            }
             ProfileResult.Success(Unit)
         } catch (e: Exception) {
+            // Roll back metadata and restore staged directory before reporting failure.
             if (profiles.none { it.id == removed.id }) {
                 profiles.add(index.coerceAtMost(profiles.size), removed)
             }
             selectedProfileId = prevSelected
+            if (stagedDir != null && stagedDir.exists()) {
+                renameDir(stagedDir, dir)
+            }
             ProfileResult.Failure("Storage error: ${e.message ?: "unable to delete profile"}")
+        }
+    }
+
+    private fun recoverPendingDeletes() {
+        val rootCanonical = try {
+            rootDir.canonicalFile
+        } catch (_: IOException) {
+            return
+        }
+        val entries = rootCanonical.listFiles() ?: return
+        for (entry in entries) {
+            if (entry.name.startsWith(PENDING_DELETE_PREFIX) && entry.isDirectory) {
+                val canonical = try {
+                    entry.canonicalFile
+                } catch (_: IOException) {
+                    continue
+                }
+                if (canonical.parentFile == rootCanonical) {
+                    deleteDir(canonical)
+                }
+            }
         }
     }
 
@@ -258,6 +298,7 @@ class ProfileManager(
 
     companion object {
         const val MAX_NAME_LENGTH = 40
+        const val PENDING_DELETE_PREFIX = ".deleting_"
         private val ID_REGEX = Regex("^p_[a-z0-9]{12}$")
     }
 }
