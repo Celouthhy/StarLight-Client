@@ -137,3 +137,15 @@ Tasks are assigned by the Architect and approved by the Project Owner.
 - Excluded from reuse: ApexAntLamina Android changes are stated to be All Rights Reserved without permission.
 - Next: confirm exact game version string, then evaluate the leading runtime on that exact OnePlus game binary before selecting a base.
 - Restrictions: research only; no code copying, fork, implementation, Core R4 edits or Phase 1B.
+
+
+### TASK-014 — Separate Bedrock Instance Research
+- Researcher: Gemini — report submitted.
+- Independent reviewer: Grok — review submitted and accepted.
+- Architect: ChatGPT.
+- **Status: COMPLETE — research/review deliverables accepted (2026-12-27).**
+- Scope: compare Android Work Profile/OEM App Cloner, virtualization containers, APK repackaging, and the StarLight shell + OS profile-isolation approach for OnePlus CPH2467 / Bedrock 26.71.
+- Decision: no modified or bundled Mojang APK; reject virtualization as the product foundation; keep StarLight decoupled from the official game binary; prefer official-install OS-level profile isolation for QA where available.
+- Owner clarification: existing LeviLauncher/Flarial usage demonstrates Minecraft works through the owner's current setup, but the exact cloning/isolation mechanism is not identified. Do not claim OxygenOS Dual Apps or Work Profile has been confirmed.
+- Follow-up outside this completed research task: optional device validation of data separation, Xbox sign-in, and 26.71 parity if the owner wants a true side-by-side test environment.
+- Restrictions preserved: Core R4 frozen; no Phase 1B; no native integration; no APK repackaging or third-party code reuse.
