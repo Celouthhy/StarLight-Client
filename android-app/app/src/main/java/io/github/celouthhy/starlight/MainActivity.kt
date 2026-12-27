@@ -8,33 +8,71 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : Activity() {
     private val minecraftPackage = "com.mojang.minecraftpe"
 
+    private lateinit var status: TextView
+    private lateinit var detail: TextView
+    private lateinit var launch: Button
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_main)
 
-        val status = findViewById<TextView>(R.id.gameStatus)
-        val detail = findViewById<TextView>(R.id.gameDetail)
-        val launch = findViewById<Button>(R.id.launchButton)
+        status = findViewById(R.id.gameStatus)
+        detail = findViewById(R.id.gameDetail)
+        launch = findViewById(R.id.launchButton)
 
-        if (isMinecraftInstalled()) {
-            status.text = "Minecraft detected"
-            detail.text = "Official package found: $minecraftPackage"
-            launch.isEnabled = true
-        } else {
-            status.text = "Minecraft not detected"
-            detail.text = "Install Minecraft from Google Play, then reopen StarLight."
-            launch.isEnabled = false
-        }
-
+        applySystemBarInsets()
         launch.setOnClickListener { openMinecraft() }
     }
 
+    override fun onResume() {
+        super.onResume()
+        refreshMinecraftStatus()
+    }
+
+    private fun applySystemBarInsets() {
+        val root = findViewById<android.view.View>(R.id.rootContainer)
+        val initialLeft = root.paddingLeft
+        val initialTop = root.paddingTop
+        val initialRight = root.paddingRight
+        val initialBottom = root.paddingBottom
+
+        ViewCompat.setOnApplyWindowInsetsListener(root) { view, windowInsets ->
+            val systemBars = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.setPadding(
+                initialLeft + systemBars.left,
+                initialTop + systemBars.top,
+                initialRight + systemBars.right,
+                initialBottom + systemBars.bottom
+            )
+            windowInsets
+        }
+        ViewCompat.requestApplyInsets(root)
+    }
+
+    private fun refreshMinecraftStatus() {
+        if (isMinecraftPackageInstalled()) {
+            status.text = "Minecraft package found"
+            detail.text = "Package: $minecraftPackage"
+            launch.isEnabled = true
+        } else {
+            status.text = "Minecraft not detected"
+            detail.text = "Install Minecraft, then return to StarLight."
+            launch.isEnabled = false
+        }
+    }
+
     @Suppress("DEPRECATION")
-    private fun isMinecraftInstalled(): Boolean = try {
+    private fun isMinecraftPackageInstalled(): Boolean = try {
         packageManager.getPackageInfo(minecraftPackage, 0)
         true
     } catch (_: PackageManager.NameNotFoundException) {
@@ -45,6 +83,7 @@ class MainActivity : Activity() {
         val intent = packageManager.getLaunchIntentForPackage(minecraftPackage)
         if (intent == null) {
             Toast.makeText(this, "Minecraft launch activity was not found.", Toast.LENGTH_LONG).show()
+            refreshMinecraftStatus()
             return
         }
         try {
