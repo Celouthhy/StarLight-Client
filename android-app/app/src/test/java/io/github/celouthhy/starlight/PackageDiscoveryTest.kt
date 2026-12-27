@@ -61,7 +61,8 @@ class PackageDiscoveryTest {
             signatureDigestsSha256 = listOf(digest)
         )
         assertEquals("1.26.71 (code: 982607100)", info.displayVersion())
-        assertTrue(info.displayAbiSummary().contains("ARM64 supported"))
+        assertTrue(info.displayAbiSummary().contains("Device: arm64-v8a (ARM64 supported)"))
+        assertTrue(info.displayAbiSummary().contains("Minecraft APK ABI: unverified"))
         assertTrue(info.displaySignatureSummary().contains("SHA-256:"))
         assertTrue(info.displaySignatureSummary().contains("does not prove Play Store provenance"))
     }

@@ -26,11 +26,12 @@ data class MinecraftPackageInfo(
 
     fun displayAbiSummary(): String {
         val abis = if (supportedAbis.isEmpty()) "none reported" else supportedAbis.joinToString(", ")
-        return when (abiStatus) {
-            AbiStatus.SUPPORTED_ARM64 -> "$abis — ARM64 supported"
-            AbiStatus.UNSUPPORTED -> "$abis — unsupported (ARM64 expected)"
-            AbiStatus.UNKNOWN -> "$abis — ABI status unknown"
+        val devicePart = when (abiStatus) {
+            AbiStatus.SUPPORTED_ARM64 -> "Device: $abis (ARM64 supported)"
+            AbiStatus.UNSUPPORTED -> "Device: $abis (unsupported; ARM64 expected)"
+            AbiStatus.UNKNOWN -> "Device: $abis (ABI status unknown)"
         }
+        return "$devicePart; Minecraft APK ABI: unverified (APKs not inspected)"
     }
 
     fun displaySignatureSummary(): String {

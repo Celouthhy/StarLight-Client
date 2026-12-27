@@ -89,4 +89,68 @@ class ProfileManagerTest {
         assertTrue(manager.delete("../outside") is ProfileResult.Failure)
         assertNotNull(manager.list())
     }
+
+    @Test
+    fun failedDeletionPreservesMetadataAndSelection() {
+        val root = tempFolder.newFolder("fail-delete")
+        val manager = ProfileManager(rootDir = root, deleteDir = { false })
+        val p1 = (manager.create("KeepMe") as ProfileResult.Success).value
+        val dir1 = manager.getProfileDir(p1.id)!!
+
+        val result = manager.delete(p1.id)
+        assertTrue(result is ProfileResult.Failure)
+        assertTrue(dir1.exists())
+        assertEquals(1, manager.list().size)
+        assertEquals(p1.id, manager.getSelected()?.id)
+    }
+
+    @Test
+    fun failedPersistenceOnCreateRollsBackMemoryAndSelection() {
+        val root = tempFolder.newFolder("fail-persist-create")
+        val metadataBlocker = File(root, "profiles.tsv")
+        assertTrue(metadataBlocker.mkdirs())
+        File(metadataBlocker, "blocker").writeText("prevent replace")
+
+        val manager = newManager(root)
+        val result = manager.create("ShouldFail")
+        assertTrue(result is ProfileResult.Failure)
+        assertTrue(manager.list().isEmpty())
+        assertNull(manager.getSelected())
+    }
+
+    @Test
+    fun failedPersistenceOnSelectRollsBackSelectedProfile() {
+        val root = tempFolder.newFolder("fail-persist-select")
+        val manager = newManager(root)
+        val p1 = (manager.create("First") as ProfileResult.Success).value
+        val p2 = (manager.create("Second") as ProfileResult.Success).value
+        assertEquals(p1.id, manager.getSelected()?.id)
+
+        // Replace metadata file with a non-empty directory so atomic move fails
+        val metadataFile = File(root, "profiles.tsv")
+        assertTrue(metadataFile.delete())
+        assertTrue(metadataFile.mkdirs())
+        File(metadataFile, "blocker").writeText("prevent replace")
+
+        val result = manager.select(p2.id)
+        assertTrue(result is ProfileResult.Failure)
+        assertEquals(p1.id, manager.getSelected()?.id)
+    }
+
+    @Test
+    fun profileDirectoriesAreDistinctAndStrictlyInsideRoot() {
+        val root = tempFolder.newFolder("isolation")
+        val manager = newManager(root)
+        val p1 = (manager.create("One") as ProfileResult.Success).value
+        val p2 = (manager.create("Two") as ProfileResult.Success).value
+
+        val dir1 = manager.getProfileDir(p1.id)!!
+        val dir2 = manager.getProfileDir(p2.id)!!
+        assertEquals(root.canonicalFile, dir1.parentFile)
+        assertEquals(root.canonicalFile, dir2.parentFile)
+        assertFalse(dir1.canonicalPath == dir2.canonicalPath)
+
+        File(dir1, "config.txt").writeText("one")
+        assertFalse(File(dir2, "config.txt").exists())
+    }
 }

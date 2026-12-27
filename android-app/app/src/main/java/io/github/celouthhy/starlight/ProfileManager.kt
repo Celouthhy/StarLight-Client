@@ -3,6 +3,9 @@ package io.github.celouthhy.starlight
 import java.io.File
 import java.io.IOException
 import java.nio.charset.StandardCharsets
+import java.nio.file.AtomicMoveNotSupportedException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.util.UUID
 
 /**
@@ -28,7 +31,8 @@ sealed class ProfileResult<out T> {
  */
 class ProfileManager(
     private val rootDir: File,
-    private val clockMs: () -> Long = { System.currentTimeMillis() }
+    private val clockMs: () -> Long = { System.currentTimeMillis() },
+    private val deleteDir: (File) -> Boolean = { it.deleteRecursively() }
 ) {
     private val metadataFile = File(rootDir, "profiles.tsv")
     private val profiles = mutableListOf<StarLightProfile>()
@@ -63,6 +67,7 @@ class ProfileManager(
         val profile = StarLightProfile(id = id, name = name, createdAtMs = now, updatedAtMs = now)
         val dir = getProfileDir(id)
             ?: return ProfileResult.Failure("Invalid profile directory.")
+        val prevSelected = selectedProfileId
 
         return try {
             if (!dir.exists() && !dir.mkdirs()) {
@@ -76,6 +81,8 @@ class ProfileManager(
             ProfileResult.Success(profile)
         } catch (e: IOException) {
             profiles.removeAll { it.id == id }
+            selectedProfileId = prevSelected
+            if (dir.exists()) deleteDir(dir)
             ProfileResult.Failure("Storage error: ${e.message ?: "unable to save profile"}")
         }
     }
@@ -83,11 +90,13 @@ class ProfileManager(
     fun select(id: String): ProfileResult<StarLightProfile> {
         val target = profiles.firstOrNull { it.id == id }
             ?: return ProfileResult.Failure("Profile not found.")
+        val prevSelected = selectedProfileId
         return try {
             selectedProfileId = target.id
             save()
             ProfileResult.Success(target)
         } catch (e: IOException) {
+            selectedProfileId = prevSelected
             ProfileResult.Failure("Storage error: ${e.message ?: "unable to save selection"}")
         }
     }
@@ -121,7 +130,10 @@ class ProfileManager(
         return try {
             val dir = getProfileDir(id)
             if (dir != null && dir.exists()) {
-                dir.deleteRecursively()
+                val deleted = deleteDir(dir)
+                if (!deleted || dir.exists()) {
+                    return ProfileResult.Failure("Could not delete profile directory.")
+                }
             }
             profiles.removeAt(index)
             if (selectedProfileId == id) {
@@ -222,10 +234,25 @@ class ProfileManager(
             }
         }
         val tmp = File(rootDir, "profiles.tsv.tmp")
-        tmp.writeText(content, StandardCharsets.UTF_8)
-        if (!tmp.renameTo(metadataFile)) {
-            metadataFile.writeText(content, StandardCharsets.UTF_8)
+        try {
+            tmp.writeText(content, StandardCharsets.UTF_8)
+            try {
+                Files.move(
+                    tmp.toPath(),
+                    metadataFile.toPath(),
+                    StandardCopyOption.REPLACE_EXISTING,
+                    StandardCopyOption.ATOMIC_MOVE
+                )
+            } catch (_: AtomicMoveNotSupportedException) {
+                Files.move(
+                    tmp.toPath(),
+                    metadataFile.toPath(),
+                    StandardCopyOption.REPLACE_EXISTING
+                )
+            }
+        } catch (e: IOException) {
             tmp.delete()
+            throw e
         }
     }
 
